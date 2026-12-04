@@ -1,7 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://phakeoa.github.io/dbflens/</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://phakeoa.github.io/dbflens/how-to-convert-dbf-to-excel.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://phakeoa.github.io/dbflens/how-to-open-dbf-file.html</loc><lastmod>2026-12-03</lastmod></url>
-  <url><loc>https://phakeoa.github.io/dbflens/privacy.html</loc><lastmod>2026-12-03</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/how-to-convert-dbf-to-excel.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/how-to-open-dbf-file.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/convert-dbf-to-csv.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/dbf-garbled-characters.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/memo-file-is-missing-or-invalid.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/foxpro-not-a-table-error.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/open-dbf-file-on-mac.html</loc><lastmod>2026-12-04</lastmod></url>
+  <url><loc>https://phakeoa.github.io/dbflens/privacy.html</loc><lastmod>2026-12-04</lastmod></url>
 </urlset>

@@ -16,6 +16,20 @@
 <meta property="og:image" content="https://phakeoa.github.io/dbflens/assets/screen1_browse.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/icon128.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "What is a .dbf file, and how do you open it?",
+ "dateModified": "2026-12-04",
+ "url": "https://phakeoa.github.io/dbflens/how-to-open-dbf-file.html",
+ "author": {
+  "@type": "Person",
+  "name": "Phakeo"
+ },
+ "about": "DBF (dBase / FoxPro) files"
+}
+</script>
 <style>
 :root{--bg:#fff;--bg-soft:#f5f7fa;--bg-card:#fff;--fg:#161b24;--fg-soft:#4b5566;--fg-faint:#5f6979;--line:#dde3ec;
   --accent:#2c5da8;--accent-fg:#fff;--accent-soft:#eaf0f9;--warn-bg:#fff8e8;--warn-line:#e8d9ae;--radius:12px}
@@ -65,6 +79,8 @@ article p,article li{color:var(--fg-soft)}article ol,article ul{padding-left:22p
 table.cmp th{background:var(--bg-soft)}
 .box{border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:24px 0;background:var(--bg-soft)}.box p{margin:0 0 10px}.box p:last-child{margin:0}
 .updated{color:var(--fg-faint);font-size:14px;margin:0 0 26px}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5}
+nav.related{border-top:1px solid var(--line);margin-top:38px;padding-top:4px}nav.related ul{padding-left:22px}
 footer.site{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--fg-faint);font-size:14px}
 footer.site a{color:var(--fg-soft)}footer.site p{margin:0 0 6px}
 </style>
@@ -72,11 +88,11 @@ footer.site a{color:var(--fg-soft)}footer.site p{margin:0 0 6px}
 <body>
 <header class="site"><div class="wrap">
   <a class="home" href="./"><img src="assets/icon128.png" alt=""><b>DBFLens</b></a><span class="sp"></span>
-  <a class="top" href="how-to-convert-dbf-to-excel.html">DBF to Excel</a><a class="top" href="./#faq">FAQ</a>
+  <a class="top" href="how-to-convert-dbf-to-excel.html">DBF to Excel</a><a class="top" href="./#guides">Guides</a><a class="top" href="./#faq">FAQ</a>
 </div></header>
 <main><div class="wrap narrow"><article>
   <h1>What is a .dbf file, and how do you open it?</h1>
-  <p class="updated">Updated 2026-12-03</p>
+  <p class="updated">Updated 2026-12-04</p>
   <p class="lede">A <code>.dbf</code> file is one database table in the dBase format — rows and named fields, like a spreadsheet with stricter columns. The format dates from the 1980s and was used by dBase, FoxBASE, FoxPro, Visual FoxPro and Clipper, so countless business systems still produce or archive DBF files. GIS software uses it too: every shapefile keeps its attribute table in a <code>.dbf</code>.</p>
   <h2>Where your DBF file probably came from</h2>
   <ul>
@@ -105,9 +121,17 @@ footer.site a{color:var(--fg-soft)}footer.site p{margin:0 0 6px}
   <p>Converting rather than just viewing? See <a href="how-to-convert-dbf-to-excel.html">how to convert a DBF file to Excel</a>.</p>
   <h2>Is a .dbf file safe to open?</h2>
   <p>A DBF file is data, not a program: it contains no macros and can't run code by itself. As with any file from an unknown sender, open it in a viewer rather than an application that might try to run something attached to it.</p>
+  <nav class="related"><h2>More DBF guides</h2><ul>
+    <li><a href="how-to-convert-dbf-to-excel.html">How to convert a DBF file to Excel</a></li>
+    <li><a href="convert-dbf-to-csv.html">How to convert a DBF file to CSV</a></li>
+    <li><a href="dbf-garbled-characters.html">DBF file shows garbled characters?</a></li>
+    <li><a href="memo-file-is-missing-or-invalid.html">“Memo file is missing or is invalid”</a></li>
+    <li><a href="foxpro-not-a-table-error.html">FoxPro “Not a table” error</a></li>
+    <li><a href="open-dbf-file-on-mac.html">How to open a DBF file on a Mac or a Chromebook</a></li>
+  </ul></nav>
 </article></div></main>
 <footer class="site"><div class="wrap">
-  <p><a href="./">DBFLens home</a> &nbsp;·&nbsp; <a href="how-to-open-dbf-file.html">What is a .dbf file?</a> &nbsp;·&nbsp; <a href="how-to-convert-dbf-to-excel.html">Convert DBF to Excel</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="https://chromewebstore.google.com/detail/fcdocblbfbnghodpepmonfbcjoabpdkm?utm_source=dbflens_site&amp;utm_medium=referral&amp;utm_campaign=landing&amp;utm_content=footer">Chrome Web Store</a></p>
+  <p><a href="./">DBFLens home</a> &nbsp;·&nbsp; <a href="how-to-open-dbf-file.html">What is a .dbf file?</a> &nbsp;·&nbsp; <a href="how-to-convert-dbf-to-excel.html">Convert DBF to Excel</a> &nbsp;·&nbsp; <a href="./#guides">All guides</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a> &nbsp;·&nbsp; <a href="https://chromewebstore.google.com/detail/fcdocblbfbnghodpepmonfbcjoabpdkm?utm_source=dbflens_site&amp;utm_medium=referral&amp;utm_campaign=landing&amp;utm_content=footer">Chrome Web Store</a> &nbsp;·&nbsp; <a href="https://chromewebstore.google.com/detail/fcdocblbfbnghodpepmonfbcjoabpdkm/reviews">Used it? Rate it</a></p>
   <p>DBFLens is an independent tool, not affiliated with or endorsed by the makers of dBase, FoxPro or Excel. Those names are trademarks of their owners.</p>
   <p>This page loads no third-party scripts, no fonts and no trackers. Made by Phakeo, who also makes <a href="../accesslens/">AccessLens</a> for Microsoft Access files.</p>
 </div></footer>
