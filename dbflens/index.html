@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DBF Viewer &amp; Converter — Open DBF Files, Export to Excel</title>
+<meta name="description" content="Open dBase and FoxPro .dbf files in Chrome and convert DBF to Excel, CSV, SQLite or SQL. 100% local — no upload, no account, no network access.">
+<link rel="canonical" href="https://phakeoa.github.io/dbflens/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2c5da8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DBF Viewer &amp; Converter — Open DBF Files, Export to Excel">
+<meta property="og:description" content="Open dBase and FoxPro .dbf files in Chrome and convert DBF to Excel, CSV, SQLite or SQL. 100% local — no upload, no account, no network access.">
+<meta property="og:url" content="https://phakeoa.github.io/dbflens/">
+<meta property="og:image" content="https://phakeoa.github.io/dbflens/assets/screen1_browse.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon128.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "DBFLens — DBF Viewer & Converter",
+ "operatingSystem": "Chrome",
+ "applicationCategory": "UtilitiesApplication",
+ "url": "https://phakeoa.github.io/dbflens/",
+ "description": "Open dBase and FoxPro .dbf files in Chrome and convert them to Excel, CSV, SQLite or SQL, entirely on your own computer.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I open a .dbf file without dBase or FoxPro?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Install DBFLens in Chrome, click its toolbar icon and choose your .dbf file (with its .fpt or .dbt memo file if it has one), or a whole folder. It opens in a browser tab where you can browse every table, search, see the fields, and export to Excel, CSV, SQLite or SQL. Nothing else needs to be installed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert a DBF file to Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open it in DBFLens, then choose Export → This table → Excel (.xlsx), or All tables → Excel workbook for one sheet per table. Numbers stay numbers, dates become real Excel dates, and memo text is included when the memo file was opened with the table."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my file uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. DBFLens requests no permissions at all, including no network permission, so it has no technical means of sending your file anywhere. Its permissions list on the Chrome Web Store is empty, and it works the same with your connection switched off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Opening, viewing and searching any table at any size, the field list and the SQL console are free. Exports are free for the first 1,000 rows of each table, so small tables export completely. DBFLens Pro, a one-time $4.99, exports every row and shows full SQL results. No subscription and no account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Which DBF formats does it read?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "dBase III, IV, 5 and 7, FoxBASE, FoxPro 2.x, Visual FoxPro and Clipper tables, including Visual FoxPro currency, date-time, integer, double, varchar and empty (null) values, and memo files in the .fpt and .dbt formats."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "The letters look wrong. What do I do?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Old DBF files use old character sets. DBFLens picks the right one from the file itself, from a shapefile's .cpg file, or by recognising UTF-8. If the text still looks wrong, open Fields and choose another encoding: DOS and Windows sets for Western, Central European, Cyrillic, Greek, Turkish, Baltic, Hebrew, Arabic, Thai, Chinese, Japanese and Korean text are included."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I see deleted records?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Yes. Records marked as deleted are hidden and counted; tick \"show deleted records\" in the Fields view to see them, struck through."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I edit the file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. DBFLens is read-only by design. SQL runs on a copy in memory, so your file is never changed."
+   }
+  }
+ ]
+}
+</script>
+<style>
+:root{--bg:#fff;--bg-soft:#f5f7fa;--bg-card:#fff;--fg:#161b24;--fg-soft:#4b5566;--fg-faint:#5f6979;--line:#dde3ec;
+  --accent:#2c5da8;--accent-fg:#fff;--accent-soft:#eaf0f9;--warn-bg:#fff8e8;--warn-line:#e8d9ae;--radius:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--bg-soft:#161b23;--bg-card:#1a2029;--fg:#eaeef5;--fg-soft:#b3bccb;
+  --fg-faint:#949eaf;--line:#2a313d;--accent:#8db4ef;--accent-fg:#0e1320;--accent-soft:#1c2636;--warn-bg:#241f10;--warn-line:#4a4128}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+a{color:var(--accent)}code{font-size:.92em}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px}
+header.site img{width:28px;height:28px;border-radius:6px}header.site b{font-size:15px}
+header.site a.home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+header.site .sp{flex:1}header.site a.top{font-size:14px;text-decoration:none;color:var(--fg-soft);margin-left:14px}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.18;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--fg-soft);margin:0 auto 28px;max-width:660px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;font-size:17px;padding:14px 30px;border-radius:var(--radius)}
+.cta:hover{filter:brightness(1.08)}.cta.soon{background:var(--accent-soft);color:var(--fg);border:1px solid var(--line);cursor:default}
+.cta-sub{display:block;margin-top:12px;font-size:14px;color:var(--fg-faint)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:32px 0 0;padding:0;list-style:none}
+.badges li{background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--fg-soft);font-weight:500}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(21px,3vw,27px);margin:0 0 8px;letter-spacing:-.01em}
+section p.sub{color:var(--fg-soft);margin:0 0 26px}
+figure.shot{margin:0 0 26px}figure.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius)}
+figure.shot figcaption{margin-top:9px;font-size:14px;color:var(--fg-faint);text-align:center}
+a.video{position:relative;display:block;border-radius:var(--radius)}
+a.video::after{--play:clamp(44px,8vw,76px);content:"";position:absolute;left:85%;top:50%;width:var(--play);height:var(--play);transform:translate(-50%,-50%);
+  border-radius:50%;background:#2c5da8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 56% 50%/45% no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:16.5px}.card p{margin:0;color:var(--fg-soft);font-size:15px}
+.callout{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.callout p{margin:0 0 12px}.callout p:last-child{margin-bottom:0}
+.limits{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:20px 24px}
+.limits ul{margin:0;padding-left:20px}.limits li{margin:7px 0;color:var(--fg-soft)}
+details{border-bottom:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:none}
+summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:700}details[open] summary::before{content:"\2212"}
+details p{margin:10px 0 2px 20px;color:var(--fg-soft)}
+.endcta{text-align:center;padding:52px 0}
+article{padding:40px 0 20px}article h1{font-size:clamp(26px,4.4vw,38px);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+article .lede{font-size:18px;color:var(--fg-soft);margin:0 0 26px}article h2{font-size:22px;margin:34px 0 10px}
+article p,article li{color:var(--fg-soft)}article ol,article ul{padding-left:22px}article li{margin:7px 0}
+.tablewrap{overflow-x:auto;margin:10px 0 20px}table.cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;margin:10px 0 20px}table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--bg-soft)}
+.box{border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:24px 0;background:var(--bg-soft)}.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.updated{color:var(--fg-faint);font-size:14px;margin:0 0 26px}
+footer.site{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--fg-faint);font-size:14px}
+footer.site a{color:var(--fg-soft)}footer.site p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="home" href="./"><img src="assets/icon128.png" alt=""><b>DBFLens</b></a><span class="sp"></span>
+  <a class="top" href="how-to-convert-dbf-to-excel.html">DBF to Excel</a><a class="top" href="./#faq">FAQ</a>
+</div></header>
+<main><div class="wrap">
+  <div class="hero">
+    <h1>Open DBF files and convert<br>them to Excel</h1>
+    <p class="lede">Been handed a <code>.dbf</code> file — an old accounting system, a FoxPro application, a shapefile's attribute table — and nothing on this computer opens it? DBFLens opens it in a Chrome tab: browse every table, search, and export to Excel, CSV or SQLite. Your file never leaves your computer.</p>
+    <span class="cta soon" title="DBFLens is in review at the Chrome Web Store">Coming soon to the Chrome Web Store</span>
+    <span class="cta-sub">No account. No sign-up. No upload.</span>
+    <ul class="badges"><li>Zero permissions requested</li><li>Works fully offline</li><li>dBase · FoxPro · Visual FoxPro · Clipper</li><li>Memo files (.fpt / .dbt)</li><li>Old DOS &amp; Windows character sets</li></ul>
+  </div>
+</div>
+<div class="wrap">
+  <section>
+    <h2>Why not just use an online converter?</h2>
+    <p class="sub">Because most of them want your file on their server.</p>
+    <div class="callout">
+      <p>Online DBF converters upload the file to someone else's server. That is a real problem when the table is customer records, payroll, inventory or anything else you aren't allowed to hand to a third party.</p>
+      <p><strong>DBFLens requests no permissions of any kind.</strong> No network permission, no host permissions, no content scripts. It cannot see your browsing, cannot touch other tabs, and has no technical means of sending your file anywhere — the file is read inside the tab, on your machine.</p>
+      <p>You don't have to take that on trust: the permissions list on its Chrome Web Store page is empty, and it works the same with your Wi-Fi switched off.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What it looks like</h2>
+    <p class="sub">Real screenshots of the extension.</p>
+    <figure class="shot"><img src="assets/screen1_browse.png" alt="A 1,500-row dBase table open in DBFLens, accented names intact" width="1280" height="800" loading="lazy"><figcaption>Every table you opened, with its row count. Large tables scroll smoothly, accents intact.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen2_export.png" alt="The Export menu: this table or all tables to Excel, CSV, a ZIP of CSVs, SQLite or a SQL script" width="1280" height="800" loading="lazy"><figcaption>Export one table or all of them: Excel, CSV, a ZIP of CSVs, SQLite or a SQL script.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen4_sql.png" alt="A SQL query grouping a DBF table by city" width="1280" height="800" loading="lazy"><figcaption>Query your tables with SQL — on a copy in memory, so the file is never changed.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen3_fields.png" alt="The Fields view: format, record counts, text encoding menu and field types" width="1280" height="800" loading="lazy"><figcaption>The Fields view: format, deleted records, the text encoding, and every field's type and size.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen5_dark_foxpro.png" alt="A Visual FoxPro table in dark mode with currency, date-time and memo text" width="1280" height="800" loading="lazy"><figcaption>Visual FoxPro tables in dark mode: exact currency, date-times and memo text.</figcaption></figure>
+  </section>
+  <section>
+    <h2>What it opens</h2>
+    <div class="grid">
+      <div class="card"><h3>Every xBase family</h3><p>dBase III, IV, 5 and 7, FoxBASE, FoxPro 2.x, Visual FoxPro and Clipper tables.</p></div>
+      <div class="card"><h3>Memo fields</h3><p>Open the .fpt or .dbt memo file together with its .dbf — or the whole folder — and the memo text appears.</p></div>
+      <div class="card"><h3>Old character sets</h3><p>Picked from the file, a shapefile's .cpg, or by recognising UTF-8 — and one click to change if the letters look wrong.</p></div>
+      <div class="card"><h3>Visual FoxPro types</h3><p>Currency exact to four decimals (never rounded), date-time, integer, double, varchar and empty (null) values.</p></div>
+      <div class="card"><h3>Deleted records</h3><p>Hidden by default and counted; show them with one tick when you need to recover something.</p></div>
+      <div class="card"><h3>Damaged files</h3><p>A file that was cut short shows the records it really holds, and says so.</p></div>
+      <div class="card"><h3>Many tables at once</h3><p>Open several .dbf files or a folder; search one table or all of them.</p></div>
+      <div class="card"><h3>Export anywhere</h3><p>Excel (.xlsx), CSV, a ZIP of CSVs, a SQLite database or a SQL script — one table or all.</p></div>
+    </div>
+  </section>
+  <section id="pricing">
+    <h2>Free, with a one-time Pro</h2>
+    <p class="sub">Small tables export completely for free; big ones need a one-time $4.99.</p>
+    <div class="grid">
+      <div class="card"><h3>Free, at any size</h3><p>Open, view and search any table, the field list and encodings, deleted records, and the SQL console.</p></div>
+      <div class="card"><h3>Free exports: first 1,000 rows</h3><p>Every export format includes the first 1,000 rows of each table, so small tables export whole and you can check the result on big ones.</p></div>
+      <div class="card"><h3>Pro — $4.99 once</h3><p>Every row in every export, and full SQL results. No subscription, no account; the key is checked on your device. <a href="https://payhip.com/b/7M0XG">Get DBFLens Pro</a></p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Honest limits</h2>
+    <p class="sub">So you can rule it out fast.</p>
+    <div class="limits"><ul>
+      <li><strong>Read-only.</strong> DBFLens views and exports; it never changes your files.</li>
+      <li><strong>Index files</strong> (.cdx, .idx, .ntx, .mdx) aren't needed and are ignored.</li>
+      <li><strong>OLE / picture memo fields</strong> are exported as binary data, not as images.</li>
+      <li><strong>Visual FoxPro database containers</strong> (.dbc) open as tables; stored procedures and views inside them aren't run.</li>
+    </ul></div>
+  </section>
+  <section id="guides">
+    <h2>Guides</h2>
+    <p class="sub">Short, honest guides — every way to do it, not just ours.</p>
+    <div class="grid">
+      <div class="card"><h3><a href="how-to-convert-dbf-to-excel.html">How to convert a DBF file to Excel</a></h3><p>Excel, LibreOffice, online converters, Python and DBFLens — and the three problems that break conversions.</p></div>
+      <div class="card"><h3><a href="how-to-open-dbf-file.html">What is a .dbf file and how do you open it?</a></h3><p>Where DBF files come from, the companion files beside them, and every way to open one.</p></div>
+    </div>
+  </section>
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">The things people ask before installing.</p>
+    <details open><summary>How do I open a .dbf file without dBase or FoxPro?</summary><p>Install DBFLens in Chrome, click its toolbar icon and choose your .dbf file (with its .fpt or .dbt memo file if it has one), or a whole folder. It opens in a browser tab where you can browse every table, search, see the fields, and export to Excel, CSV, SQLite or SQL. Nothing else needs to be installed.</p></details>
+    <details><summary>How do I convert a DBF file to Excel?</summary><p>Open it in DBFLens, then choose Export → This table → Excel (.xlsx), or All tables → Excel workbook for one sheet per table. Numbers stay numbers, dates become real Excel dates, and memo text is included when the memo file was opened with the table.</p></details>
+    <details><summary>Is my file uploaded anywhere?</summary><p>No. DBFLens requests no permissions at all, including no network permission, so it has no technical means of sending your file anywhere. Its permissions list on the Chrome Web Store is empty, and it works the same with your connection switched off.</p></details>
+    <details><summary>Is it free?</summary><p>Opening, viewing and searching any table at any size, the field list and the SQL console are free. Exports are free for the first 1,000 rows of each table, so small tables export completely. DBFLens Pro, a one-time $4.99, exports every row and shows full SQL results. No subscription and no account.</p></details>
+    <details><summary>Which DBF formats does it read?</summary><p>dBase III, IV, 5 and 7, FoxBASE, FoxPro 2.x, Visual FoxPro and Clipper tables, including Visual FoxPro currency, date-time, integer, double, varchar and empty (null) values, and memo files in the .fpt and .dbt formats.</p></details>
+    <details><summary>The letters look wrong. What do I do?</summary><p>Old DBF files use old character sets. DBFLens picks the right one from the file itself, from a shapefile's .cpg file, or by recognising UTF-8. If the text still looks wrong, open Fields and choose another encoding: DOS and Windows sets for Western, Central European, Cyrillic, Greek, Turkish, Baltic, Hebrew, Arabic, Thai, Chinese, Japanese and Korean text are included.</p></details>
+    <details><summary>Can I see deleted records?</summary><p>Yes. Records marked as deleted are hidden and counted; tick "show deleted records" in the Fields view to see them, struck through.</p></details>
+    <details><summary>Can I edit the file?</summary><p>No. DBFLens is read-only by design. SQL runs on a copy in memory, so your file is never changed.</p></details>
+  </section>
+  <div class="endcta"><span class="cta soon" title="DBFLens is in review at the Chrome Web Store">Coming soon to the Chrome Web Store</span><span class="cta-sub">Zero permissions. Nothing to sign up for.</span></div>
+</div></main>
+<footer class="site"><div class="wrap">
+  <p><a href="./">DBFLens home</a> &nbsp;·&nbsp; <a href="how-to-open-dbf-file.html">What is a .dbf file?</a> &nbsp;·&nbsp; <a href="how-to-convert-dbf-to-excel.html">Convert DBF to Excel</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></p>
+  <p>DBFLens is an independent tool, not affiliated with or endorsed by the makers of dBase, FoxPro or Excel. Those names are trademarks of their owners.</p>
+  <p>This page loads no third-party scripts, no fonts and no trackers. Made by Phakeo, who also makes <a href="../accesslens/">AccessLens</a> for Microsoft Access files.</p>
+</div></footer>
+</body>
+</html>

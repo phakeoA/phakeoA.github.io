@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to Convert a DBF File to Excel (Every Way, Free and Paid)</title>
+<meta name="description" content="Convert dBase or FoxPro .dbf files to Excel: Excel itself, LibreOffice, online converters, Python, or a Chrome extension that keeps the file on your computer. Plus fixes for memo fields, garbled text and lost numbers.">
+<link rel="canonical" href="https://phakeoa.github.io/dbflens/how-to-convert-dbf-to-excel.html">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#2c5da8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="How to Convert a DBF File to Excel (Every Way, Free and Paid)">
+<meta property="og:description" content="Convert dBase or FoxPro .dbf files to Excel: Excel itself, LibreOffice, online converters, Python, or a Chrome extension that keeps the file on your computer. Plus fixes for memo fields, garbled text and lost numbers.">
+<meta property="og:url" content="https://phakeoa.github.io/dbflens/how-to-convert-dbf-to-excel.html">
+<meta property="og:image" content="https://phakeoa.github.io/dbflens/assets/screen1_browse.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon128.png">
+<style>
+:root{--bg:#fff;--bg-soft:#f5f7fa;--bg-card:#fff;--fg:#161b24;--fg-soft:#4b5566;--fg-faint:#5f6979;--line:#dde3ec;
+  --accent:#2c5da8;--accent-fg:#fff;--accent-soft:#eaf0f9;--warn-bg:#fff8e8;--warn-line:#e8d9ae;--radius:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--bg-soft:#161b23;--bg-card:#1a2029;--fg:#eaeef5;--fg-soft:#b3bccb;
+  --fg-faint:#949eaf;--line:#2a313d;--accent:#8db4ef;--accent-fg:#0e1320;--accent-soft:#1c2636;--warn-bg:#241f10;--warn-line:#4a4128}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+a{color:var(--accent)}code{font-size:.92em}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px}
+header.site img{width:28px;height:28px;border-radius:6px}header.site b{font-size:15px}
+header.site a.home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+header.site .sp{flex:1}header.site a.top{font-size:14px;text-decoration:none;color:var(--fg-soft);margin-left:14px}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.18;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--fg-soft);margin:0 auto 28px;max-width:660px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;font-size:17px;padding:14px 30px;border-radius:var(--radius)}
+.cta:hover{filter:brightness(1.08)}.cta.soon{background:var(--accent-soft);color:var(--fg);border:1px solid var(--line);cursor:default}
+.cta-sub{display:block;margin-top:12px;font-size:14px;color:var(--fg-faint)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:32px 0 0;padding:0;list-style:none}
+.badges li{background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--fg-soft);font-weight:500}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(21px,3vw,27px);margin:0 0 8px;letter-spacing:-.01em}
+section p.sub{color:var(--fg-soft);margin:0 0 26px}
+figure.shot{margin:0 0 26px}figure.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius)}
+figure.shot figcaption{margin-top:9px;font-size:14px;color:var(--fg-faint);text-align:center}
+a.video{position:relative;display:block;border-radius:var(--radius)}
+a.video::after{--play:clamp(44px,8vw,76px);content:"";position:absolute;left:85%;top:50%;width:var(--play);height:var(--play);transform:translate(-50%,-50%);
+  border-radius:50%;background:#2c5da8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 56% 50%/45% no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:16.5px}.card p{margin:0;color:var(--fg-soft);font-size:15px}
+.callout{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.callout p{margin:0 0 12px}.callout p:last-child{margin-bottom:0}
+.limits{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:20px 24px}
+.limits ul{margin:0;padding-left:20px}.limits li{margin:7px 0;color:var(--fg-soft)}
+details{border-bottom:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:none}
+summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:700}details[open] summary::before{content:"\2212"}
+details p{margin:10px 0 2px 20px;color:var(--fg-soft)}
+.endcta{text-align:center;padding:52px 0}
+article{padding:40px 0 20px}article h1{font-size:clamp(26px,4.4vw,38px);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+article .lede{font-size:18px;color:var(--fg-soft);margin:0 0 26px}article h2{font-size:22px;margin:34px 0 10px}
+article p,article li{color:var(--fg-soft)}article ol,article ul{padding-left:22px}article li{margin:7px 0}
+.tablewrap{overflow-x:auto;margin:10px 0 20px}table.cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;margin:10px 0 20px}table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--bg-soft)}
+.box{border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:24px 0;background:var(--bg-soft)}.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.updated{color:var(--fg-faint);font-size:14px;margin:0 0 26px}
+footer.site{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--fg-faint);font-size:14px}
+footer.site a{color:var(--fg-soft)}footer.site p{margin:0 0 6px}
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="home" href="./"><img src="assets/icon128.png" alt=""><b>DBFLens</b></a><span class="sp"></span>
+  <a class="top" href="how-to-convert-dbf-to-excel.html">DBF to Excel</a><a class="top" href="./#faq">FAQ</a>
+</div></header>
+<main><div class="wrap narrow"><article>
+  <h1>How to convert a DBF file to Excel</h1>
+  <p class="updated">Updated 2026-12-03</p>
+  <p class="lede">A <code>.dbf</code> file is a database table from dBase, FoxPro, Clipper or a GIS shapefile. There are five realistic ways to get it into Excel. Which one works depends on what made the file, whether it has memo fields, and whether you're allowed to upload it.</p>
+  <h2>The options at a glance</h2>
+  <div class="tablewrap"><table class="cmp">
+    <tr><th>Way</th><th>Cost</th><th>Install?</th><th>Memo fields</th><th>Uploads your file?</th></tr>
+    <tr><td>Open it in Excel</td><td>Excel licence</td><td>Excel</td><td>Not read</td><td>No</td></tr>
+    <tr><td>LibreOffice Calc</td><td>Free</td><td>Yes (admin rights)</td><td>Varies</td><td>No</td></tr>
+    <tr><td>Online converter</td><td>Free / paid</td><td>No</td><td>Varies</td><td><strong>Yes</strong></td></tr>
+    <tr><td>Python (dbfread + pandas)</td><td>Free</td><td>Python</td><td>Yes</td><td>No</td></tr>
+    <tr><td>DBFLens (Chrome)</td><td>Free up to 1,000 rows per table; $4.99 once for all</td><td>Chrome extension</td><td>Yes</td><td>No</td></tr>
+  </table></div>
+  <h2>1. Open it directly in Excel</h2>
+  <p>Excel can still open many dBase <code>.dbf</code> files: <em>File → Open</em>, set the file type to <em>All files</em>, and choose the table. It works best on plain dBase III/IV tables. It does not read memo fields (the long text kept in the companion <code>.dbt</code> or <code>.fpt</code> file), it often refuses Visual FoxPro tables, and old DOS-era accented letters can come through garbled. Excel can no longer <em>save</em> as DBF.</p>
+  <h2>2. LibreOffice Calc (free)</h2>
+  <p>LibreOffice opens DBF files and asks which character set to use, which fixes most garbled text. Then <em>File → Save As</em> → Excel 2007-365 (.xlsx). The catch is installing it: on a managed work laptop that usually needs an administrator.</p>
+  <h2>3. An online converter</h2>
+  <p>Quick, and fine for public data. But you upload the table to a stranger's server — not an option for customer, payroll or medical records. Check the site's size limits and whether it keeps memo fields.</p>
+  <h2>4. Python, if you're comfortable with code</h2>
+  <p>With the free <code>dbfread</code> and <code>pandas</code> packages: read the table (memo files next to it are picked up), then write it with <code>to_excel</code>. You choose the encoding yourself if the text is garbled.</p>
+  <h2>5. DBFLens, in a Chrome tab</h2>
+  <ol>
+    <li>Install DBFLens from the Chrome Web Store (coming soon).</li>
+    <li>Click its toolbar icon, then <em>Open .dbf files</em>. Select the <code>.dbf</code> <strong>and</strong> its <code>.fpt</code> or <code>.dbt</code> memo file if there is one — or use <em>Open folder</em>.</li>
+    <li>Check the table looks right. If letters are garbled, open <em>Fields</em> and pick another text encoding.</li>
+    <li>Choose <em>Export → This table → Excel (.xlsx)</em>, or <em>All tables → Excel workbook</em> for one sheet per table.</li>
+  </ol>
+  <p>Numbers stay numbers, dates become real Excel dates, currency stays exact. Free exports include the first 1,000 rows of each table; DBFLens Pro ($4.99 once) exports every row. The file is read inside the tab and never uploaded.</p>
+  <h2>Three problems that break DBF conversions</h2>
+  <ul>
+    <li><strong>Empty memo columns.</strong> Memo text lives in a separate file with the same name (<code>.fpt</code> for FoxPro, <code>.dbt</code> for dBase). If it isn't next to the <code>.dbf</code> — or isn't opened with it — the column comes out empty.</li>
+    <li><strong>Garbled letters.</strong> DOS-era files use old character sets (code page 437, 850, 866…). Pick the right one in the converter instead of accepting the default.</li>
+    <li><strong>Numbers that change.</strong> Very long numeric fields (more than 15 digits) don't fit in a spreadsheet number. Keep them as text when exactness matters.</li>
+  </ul>
+  <div class="box"><p><strong>Short version:</strong> a simple dBase table and you have Excel — try opening it directly. Memo fields, FoxPro tables, garbled text or a file you can't upload — use a tool that reads the memo file and the code page locally.</p></div>
+</article></div></main>
+<footer class="site"><div class="wrap">
+  <p><a href="./">DBFLens home</a> &nbsp;·&nbsp; <a href="how-to-open-dbf-file.html">What is a .dbf file?</a> &nbsp;·&nbsp; <a href="how-to-convert-dbf-to-excel.html">Convert DBF to Excel</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></p>
+  <p>DBFLens is an independent tool, not affiliated with or endorsed by the makers of dBase, FoxPro or Excel. Those names are trademarks of their owners.</p>
+  <p>This page loads no third-party scripts, no fonts and no trackers. Made by Phakeo, who also makes <a href="../accesslens/">AccessLens</a> for Microsoft Access files.</p>
+</div></footer>
+</body>
+</html>
