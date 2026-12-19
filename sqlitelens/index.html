@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SQLite Viewer &amp; Exporter — Open .db Files, Export to Excel</title>
+<meta name="description" content="Open SQLite .db and .sqlite files in Chrome, browse tables, run SQL and export to Excel, CSV or JSON. 100% local — no upload, no account, no network access.">
+<link rel="canonical" href="https://phakeoa.github.io/sqlitelens/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#6b3fb5">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQLite Viewer &amp; Exporter — Open .db Files, Export to Excel">
+<meta property="og:description" content="Open SQLite .db and .sqlite files in Chrome, browse tables, run SQL and export to Excel, CSV or JSON. 100% local — no upload, no account, no network access.">
+<meta property="og:url" content="https://phakeoa.github.io/sqlitelens/">
+<meta property="og:image" content="https://phakeoa.github.io/sqlitelens/assets/screen1_browse.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icon128.png">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "SoftwareApplication",
+ "name": "SQLiteLens — SQLite Viewer & Exporter",
+ "operatingSystem": "Chrome",
+ "applicationCategory": "UtilitiesApplication",
+ "url": "https://phakeoa.github.io/sqlitelens/",
+ "description": "Open SQLite database files in Chrome, browse and search them, run SQL and export to Excel, CSV or JSON, entirely on your own computer.",
+ "offers": {
+  "@type": "Offer",
+  "price": "0",
+  "priceCurrency": "USD"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How do I open a .db or .sqlite file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Install SQLiteLens in Chrome, click its toolbar icon and drop your file onto the page (or choose it). It opens in a browser tab: browse every table and view, sort and filter, search, read the schema, run SQL, and export to Excel, CSV or JSON. Nothing else needs to be installed."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How do I convert a SQLite database to Excel?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Open it in SQLiteLens, then choose Export → This table → Excel (.xlsx), or All tables → Excel workbook for one sheet per table. Numbers stay numbers, text stays text, and integers too big for Excel to hold exactly are written as text so no digit is lost."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is my file uploaded anywhere?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. SQLiteLens requests no permissions at all, including no network permission, so it has no technical means of sending your file anywhere. Its permissions list on the Chrome Web Store is empty, and it works the same with your connection switched off."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Is it free?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Opening, sorting, filtering and searching any database at any size, the schema view and the SQL console are free. A single table's CSV is free at any size. Excel and JSON of one table, and a query's CSV, are free up to 1,000 rows; a whole-database export is free up to 20 tables and 50,000 rows in total. SQLiteLens Pro lifts those limits: $5.99 Personal or $15 Business, one-time. No subscription and no account."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can it open an encrypted database?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. A database encrypted with a tool such as SQLCipher cannot be read without its key, and SQLiteLens does not take one. If a file looks encrypted it says so, instead of showing an error that tells you nothing."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What about WAL mode (the -wal file)?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "SQLiteLens opens the main .db file only. A database in WAL mode can keep its newest changes in a separate -wal file; those are not shown, and SQLiteLens tells you when it opens such a file. If you need them, let the program that owns the database close it cleanly first, then copy the .db file."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Can I edit the file?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. SQLiteLens is read-only by design. The SQL console runs on a copy in memory, so even a statement that writes (INSERT, DELETE, DROP) changes only that copy and never your file. \"Reset copy\" puts the copy back."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "How big a file can it open?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "The whole file is read into your browser tab's memory, so the limit is what a tab can hold. In our tests on a 32 GB computer a 1.7 GB database opened, browsed and sorted, and a 2.5 GB file was refused with a plain message. Opening takes as long as your disk needs to read the file. Once it is open, a table with millions of rows scrolls smoothly because only the rows on screen are read."
+   }
+  }
+ ]
+}
+</script>
+<style>:root{--bg:#fff;--bg-soft:#f5f7fa;--bg-card:#fff;--fg:#161b24;--fg-soft:#4b5566;--fg-faint:#5f6979;--line:#dde3ec;
+  --accent:#6b3fb5;--accent-fg:#fff;--accent-soft:#efe9f9;--warn-bg:#fff8e8;--warn-line:#e8d9ae;--radius:12px}
+@media (prefers-color-scheme:dark){:root{--bg:#10141b;--bg-soft:#161b23;--bg-card:#1a2029;--fg:#eaeef5;--fg-soft:#b3bccb;
+  --fg-faint:#949eaf;--line:#2a313d;--accent:#b79cf0;--accent-fg:#1a1030;--accent-soft:#251d36;--warn-bg:#241f10;--warn-line:#4a4128}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}.narrow{max-width:760px}
+a{color:var(--accent)}code{font-size:.92em}
+header.site{border-bottom:1px solid var(--line)}
+header.site .wrap{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:14px}
+header.site img{width:28px;height:28px;border-radius:6px}header.site b{font-size:15px}
+header.site a.home{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+header.site .sp{flex:1}header.site a.top{font-size:14px;text-decoration:none;color:var(--fg-soft);margin-left:14px}
+.hero{padding:56px 0 40px;text-align:center}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.18;margin:0 0 16px;letter-spacing:-.02em}
+.hero p.lede{font-size:clamp(17px,2.2vw,20px);color:var(--fg-soft);margin:0 auto 28px;max-width:660px}
+.cta{display:inline-block;background:var(--accent);color:var(--accent-fg);text-decoration:none;font-weight:600;font-size:17px;padding:14px 30px;border-radius:var(--radius)}
+.cta:hover{filter:brightness(1.08)}.cta.soon{background:var(--accent-soft);color:var(--fg);border:1px solid var(--line);cursor:default}
+.cta-sub{display:block;margin-top:12px;font-size:14px;color:var(--fg-faint)}
+.badges{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:32px 0 0;padding:0;list-style:none}
+.badges li{background:var(--accent-soft);border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--fg-soft);font-weight:500}
+section{padding:44px 0;border-top:1px solid var(--line)}
+section h2{font-size:clamp(21px,3vw,27px);margin:0 0 8px;letter-spacing:-.01em}
+section p.sub{color:var(--fg-soft);margin:0 0 26px}
+figure.shot{margin:0 0 26px}figure.shot img{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:var(--radius)}
+figure.shot figcaption{margin-top:9px;font-size:14px;color:var(--fg-faint);text-align:center}
+a.video{position:relative;display:block;border-radius:var(--radius)}
+a.video::after{--play:clamp(44px,8vw,76px);content:"";position:absolute;left:85%;top:50%;width:var(--play);height:var(--play);transform:translate(-50%,-50%);
+  border-radius:50%;background:#6b3fb5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23fff' d='M8 5v14l11-7z'/%3E%3C/svg%3E") 56% 50%/45% no-repeat;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--bg-card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px}
+.card h3{margin:0 0 6px;font-size:16.5px}.card p{margin:0;color:var(--fg-soft);font-size:15px}
+.callout{background:var(--bg-soft);border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+.callout p{margin:0 0 12px}.callout p:last-child{margin-bottom:0}
+.limits{background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--radius);padding:20px 24px}
+.limits ul{margin:0;padding-left:20px}.limits li{margin:7px 0;color:var(--fg-soft)}
+details{border-bottom:1px solid var(--line);padding:14px 0}details:last-of-type{border-bottom:none}
+summary{cursor:pointer;font-weight:600;font-size:16.5px;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"+";display:inline-block;width:20px;color:var(--accent);font-weight:700}details[open] summary::before{content:"\2212"}
+details p{margin:10px 0 2px 20px;color:var(--fg-soft)}
+.endcta{text-align:center;padding:52px 0}
+article{padding:40px 0 20px}article h1{font-size:clamp(26px,4.4vw,38px);line-height:1.2;letter-spacing:-.02em;margin:0 0 12px}
+article .lede{font-size:18px;color:var(--fg-soft);margin:0 0 26px}article h2{font-size:22px;margin:34px 0 10px}
+article p,article li{color:var(--fg-soft)}article ol,article ul{padding-left:22px}article li{margin:7px 0}
+.tablewrap{overflow-x:auto;margin:10px 0 20px}table.cmp{width:100%;min-width:560px;border-collapse:collapse;font-size:15px;margin:10px 0 20px}table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+table.cmp th{background:var(--bg-soft)}
+.box{border:1px solid var(--line);border-radius:var(--radius);padding:18px 22px;margin:24px 0;background:var(--bg-soft)}.box p{margin:0 0 10px}.box p:last-child{margin:0}
+.updated{color:var(--fg-faint);font-size:14px;margin:0 0 26px}
+pre{background:var(--bg-soft);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font-size:14px;line-height:1.5}
+nav.related{border-top:1px solid var(--line);margin-top:38px;padding-top:4px}nav.related ul{padding-left:22px}
+footer.site{border-top:1px solid var(--line);padding:26px 0 40px;color:var(--fg-faint);font-size:14px}
+footer.site a{color:var(--fg-soft)}footer.site p{margin:0 0 6px}
+
+</style>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <a class="home" href="./"><img src="assets/icon128.png" alt=""><b>SQLiteLens</b></a><span class="sp"></span>
+  <a class="top" href="convert-sqlite-to-excel.html">SQLite to Excel</a><a class="top" href="./#guides">Guides</a><a class="top" href="./#faq">FAQ</a>
+</div></header>
+<main><div class="wrap">
+  <div class="hero">
+    <h1>Open a SQLite file and get<br>the data into Excel</h1>
+    <p class="lede">Been handed a <code>.db</code> or <code>.sqlite</code> file — from an app, a backup, a vendor or a developer — and just want to look at it, or get the data out? SQLiteLens opens it in a Chrome tab: browse, search, run SQL, export to Excel or CSV. Your file never leaves your computer.</p>
+    <span class="cta soon">Coming soon to the Chrome Web Store</span>
+    <span class="cta-sub">Free to use. No account. No sign-up. No upload.</span>
+    <ul class="badges"><li>Zero permissions requested</li><li>Works fully offline</li><li>Read-only: your file is never changed</li><li>A million rows, still responsive</li></ul>
+  </div>
+</div>
+<div class="wrap">
+  <section>
+    <h2>Why not just use an online viewer?</h2>
+    <p class="sub">Because most of them want your database on their server.</p>
+    <div class="callout">
+      <p>Online SQLite viewers upload the file to someone else's server. That is a real problem when the database holds customer records, messages, health data or anything else you aren't allowed to hand to a third party.</p>
+      <p><strong>SQLiteLens requests no permissions of any kind.</strong> No network permission, no host permissions, no content scripts. It cannot see your browsing, cannot touch other tabs, and has no technical means of sending your file anywhere — the file is read inside the tab, on your machine.</p>
+      <p>You don't have to take that on trust: the permissions list on its Chrome Web Store page is empty, and it works the same with your Wi-Fi switched off.</p>
+    </div>
+  </section>
+  <section>
+    <h2>What it looks like</h2>
+    <p class="sub">Real screenshots of the extension, made with sample data.</p>
+    <figure class="shot"><img src="assets/screen1_browse.png" alt="A table with a million rows in SQLiteLens, sorted and filtered by column" width="1280" height="800" loading="lazy"><figcaption>A million-row table, sorted and filtered by column. Only the rows on screen are read, so it stays responsive.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen2_blob.png" alt="A PNG picture stored in a table, shown in a preview with its bytes" width="1280" height="800" loading="lazy"><figcaption>Pictures stored in a table show as pictures; other binary values show their size and bytes.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen4_sql.png" alt="A SQL query joining two tables and grouping the result" width="1280" height="800" loading="lazy"><figcaption>Query the database with SQL — on a copy in memory, so the file is never changed.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen3_schema.png" alt="The schema view: columns, keys, an index, a foreign key, a trigger and the CREATE statement" width="1280" height="800" loading="lazy"><figcaption>The schema view: columns, keys, indexes, foreign keys, triggers and the CREATE statement.</figcaption></figure>
+    <figure class="shot"><img src="assets/screen5_export_dark.png" alt="The Export menu in dark mode, marking the free row limits before any click" width="1280" height="800" loading="lazy"><figcaption>Export to Excel, CSV or JSON; the free limits are shown before you click. Dark mode included.</figcaption></figure>
+  </section>
+  <section>
+    <h2>What it does</h2>
+    <div class="grid">
+      <div class="card"><h3>Tables and views</h3><p>Every table and view with its row count. Open several files at once.</p></div>
+      <div class="card"><h3>Sort, filter, search</h3><p>Sort by any column, filter each column, search one table or all tables at once.</p></div>
+      <div class="card"><h3>Values shown as they are</h3><p>NULL is not empty text, big integers keep every digit, dates stay exactly as stored.</p></div>
+      <div class="card"><h3>Pictures and binary data</h3><p>PNG, JPEG, GIF and WebP stored in a table show as pictures. Other binary values show their size and bytes.</p></div>
+      <div class="card"><h3>Schema</h3><p>Columns, types, keys, indexes, foreign keys, triggers and the CREATE statement.</p></div>
+      <div class="card"><h3>SQL console</h3><p>SELECT, WITH, PRAGMA and EXPLAIN on a copy in memory. The engine's own error messages, unchanged.</p></div>
+      <div class="card"><h3>Export</h3><p>One table to CSV, Excel or JSON; the whole database to one Excel workbook or a ZIP of CSVs; a query result to CSV.</p></div>
+      <div class="card"><h3>Plain refusals</h3><p>A file that is not SQLite, looks encrypted, or was cut short gets a plain explanation, not a stack trace.</p></div>
+    </div>
+  </section>
+  <section id="pricing">
+    <h2>Free, with a one-time Pro</h2>
+    <p class="sub">Look at anything for free. Pay once to lift the export limits.</p>
+    <div class="grid">
+      <div class="card"><h3>Free, at any size</h3><p>Open, sort, filter and search any database, the schema view and the SQL console. A single table to CSV.</p></div>
+      <div class="card"><h3>Free exports</h3><p>Excel and JSON of one table, and a query's CSV: first 1,000 rows. A whole-database export: up to 20 tables and 50,000 rows in total.</p></div>
+      <div class="card"><h3>Pro — $5.99 Personal</h3><p>Every limit lifted. One-time, no subscription, no account; the key is checked on your device. For one person's own non-work use.</p></div>
+      <div class="card"><h3>Pro — $15 Business</h3><p>The same Pro, required whenever it is used for work. One-time; covers your team at one organisation. Pro goes on sale when the extension is in the store.</p></div>
+    </div>
+  </section>
+  <section>
+    <h2>Honest limits</h2>
+    <p class="sub">So you can rule it out fast.</p>
+    <div class="limits"><ul>
+      <li><strong>Read-only.</strong> SQLiteLens views and exports; it never changes your file.</li>
+      <li><strong>No encrypted databases.</strong> It tells you if a file looks encrypted.</li>
+      <li><strong>WAL mode:</strong> only the main .db file is opened; changes still sitting in a separate -wal file are not shown, and you are told.</li>
+      <li><strong>The whole file is read into memory.</strong> In our tests on a 32 GB computer a 1.7 GB database opened and browsed, and a 2.5 GB file was refused with a plain message, because a browser tab cannot hold it. Big files take as long to open as your disk needs to read them; a computer with less memory has a lower limit.</li>
+      <li><strong>Binary values</strong> are exported as a label with their size, not as raw bytes.</li>
+      <li><strong>Views and virtual tables</strong> can be browsed but are not part of the whole-database exports.</li>
+      <li><strong>Excel</strong> holds about a million rows per sheet; a larger table continues on a second sheet.</li>
+    </ul></div>
+  </section>
+  <section id="guides">
+    <h2>Guides</h2>
+    <p class="sub">Short, honest guides — every way to do it, not just ours.</p>
+    <div class="grid">
+      <div class="card"><h3><a href="how-to-open-sqlite-file.html">How to open a SQLite (.db, .sqlite) file</a></h3><p>What the file is, how to tell, and every way to look inside it — with and without installing anything.</p></div>
+      <div class="card"><h3><a href="convert-sqlite-to-excel.html">How to convert a SQLite database to Excel or CSV</a></h3><p>The command line, a desktop tool, Python and a browser extension — and what to check so the numbers survive.</p></div>
+    </div>
+  </section>
+  <section id="also">
+    <h2>Other files, the same way</h2>
+    <p class="sub">Two sibling extensions, made the same way: zero permissions, nothing uploaded.</p>
+    <div class="grid">
+      <div class="card"><h3><a href="https://phakeoa.github.io/accesslens/">AccessLens</a></h3><p>Microsoft Access .mdb and .accdb files.</p></div>
+      <div class="card"><h3><a href="https://phakeoa.github.io/dbflens/">DBFLens</a></h3><p>dBase and FoxPro .dbf files.</p></div>
+    </div>
+  </section>
+  <section id="faq">
+    <h2>Frequently asked questions</h2>
+    <p class="sub">The things people ask before installing.</p>
+    <details open><summary>How do I open a .db or .sqlite file?</summary><p>Install SQLiteLens in Chrome, click its toolbar icon and drop your file onto the page (or choose it). It opens in a browser tab: browse every table and view, sort and filter, search, read the schema, run SQL, and export to Excel, CSV or JSON. Nothing else needs to be installed.</p></details>
+    <details><summary>How do I convert a SQLite database to Excel?</summary><p>Open it in SQLiteLens, then choose Export → This table → Excel (.xlsx), or All tables → Excel workbook for one sheet per table. Numbers stay numbers, text stays text, and integers too big for Excel to hold exactly are written as text so no digit is lost.</p></details>
+    <details><summary>Is my file uploaded anywhere?</summary><p>No. SQLiteLens requests no permissions at all, including no network permission, so it has no technical means of sending your file anywhere. Its permissions list on the Chrome Web Store is empty, and it works the same with your connection switched off.</p></details>
+    <details><summary>Is it free?</summary><p>Opening, sorting, filtering and searching any database at any size, the schema view and the SQL console are free. A single table's CSV is free at any size. Excel and JSON of one table, and a query's CSV, are free up to 1,000 rows; a whole-database export is free up to 20 tables and 50,000 rows in total. SQLiteLens Pro lifts those limits: $5.99 Personal or $15 Business, one-time. No subscription and no account.</p></details>
+    <details><summary>Can it open an encrypted database?</summary><p>No. A database encrypted with a tool such as SQLCipher cannot be read without its key, and SQLiteLens does not take one. If a file looks encrypted it says so, instead of showing an error that tells you nothing.</p></details>
+    <details><summary>What about WAL mode (the -wal file)?</summary><p>SQLiteLens opens the main .db file only. A database in WAL mode can keep its newest changes in a separate -wal file; those are not shown, and SQLiteLens tells you when it opens such a file. If you need them, let the program that owns the database close it cleanly first, then copy the .db file.</p></details>
+    <details><summary>Can I edit the file?</summary><p>No. SQLiteLens is read-only by design. The SQL console runs on a copy in memory, so even a statement that writes (INSERT, DELETE, DROP) changes only that copy and never your file. "Reset copy" puts the copy back.</p></details>
+    <details><summary>How big a file can it open?</summary><p>The whole file is read into your browser tab's memory, so the limit is what a tab can hold. In our tests on a 32 GB computer a 1.7 GB database opened, browsed and sorted, and a 2.5 GB file was refused with a plain message. Opening takes as long as your disk needs to read the file. Once it is open, a table with millions of rows scrolls smoothly because only the rows on screen are read.</p></details>
+  </section>
+  <div class="endcta"><span class="cta soon">Coming soon to the Chrome Web Store</span><span class="cta-sub">Zero permissions. Nothing to sign up for.</span></div>
+</div></main>
+<footer class="site"><div class="wrap">
+  <p><a href="./">SQLiteLens home</a> &nbsp;·&nbsp; <a href="how-to-open-sqlite-file.html">How to open a SQLite file</a> &nbsp;·&nbsp; <a href="convert-sqlite-to-excel.html">Convert SQLite to Excel</a> &nbsp;·&nbsp; <a href="./#guides">All guides</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></p>
+  <p>SQLite is a trademark of its respective owners. SQLiteLens is an independent product and is not affiliated with or endorsed by the SQLite project (or by Microsoft or Google).</p>
+  <p>This page loads no third-party scripts, no fonts and no trackers. Made by Phakeo, who also makes <a href="https://phakeoa.github.io/accesslens/">AccessLens</a> for Microsoft Access files and <a href="https://phakeoa.github.io/dbflens/">DBFLens</a> for dBase and FoxPro files.</p>
+</div></footer>
+</body>
+</html>
