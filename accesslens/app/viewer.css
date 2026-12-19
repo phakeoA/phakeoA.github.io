@@ -76,6 +76,8 @@ dialog .row.wrap { flex-wrap: wrap; justify-content: flex-start; }
 #pro-keyrow { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
 #pro-keyrow input { width: 100%; }
 .fineprint { font-size: 0.78rem; color: var(--muted); margin: 10px 0 0 !important; }
+.xlink a { color: var(--accent); }
+.drop .xlink { margin-top: 28px !important; }
 #prodlg #pro-work { margin: 0 0 14px !important; }   /* sits above the buttons, not below */
 .btn.pro { border-color: var(--warn); color: var(--warn); }
 .menu-items button.gated .pill { border-color: var(--warn); color: var(--warn); }
