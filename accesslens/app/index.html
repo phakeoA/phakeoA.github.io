@@ -81,7 +81,12 @@
   <main id="main" hidden>
     <aside id="sidebar">
       <div id="filemeta" class="filemeta"></div>
+      <h3 id="tables-head" class="sidehead" hidden>Tables</h3>
       <ul id="tables"></ul>
+      <div id="queries-box" hidden>
+        <h3 class="sidehead">Saved queries <span id="queries-count" class="c"></span></h3>
+        <ul id="queries"></ul>
+      </div>
       <div class="sidefoot"><a id="side-link" href="#" target="_blank" rel="noopener" hidden></a></div>
     </aside>
     <section id="content">
@@ -99,6 +104,7 @@
           <button id="btn-cancel" class="btn ghost small" type="button">Cancel</button>
         </div>
         <span class="spacer"></span>
+        <button id="btn-console" class="btn ghost" disabled title="Query the database with SQL, and run its saved Access queries">SQL <span id="sql-new" class="newtag" hidden>new</span></button>
         <button id="btn-schema" class="btn ghost" disabled title="Columns, types and relationships">Schema</button>
       </div>
       <div id="grid" class="grid">
@@ -110,6 +116,25 @@
       <div id="results" class="results" hidden>
         <h2 id="results-head"></h2>
         <div id="results-list"></div>
+      </div>
+      <div id="sqlview" class="sqlview" hidden>
+        <div class="sqlbar">
+          <h2 id="sql-title">SQL</h2>
+          <span id="sql-type" class="pill" hidden></span>
+          <span class="spacer"></span>
+          <button id="sql-run" class="btn small" type="button" title="Run (Ctrl+Enter)">Run ▶</button>
+          <button id="sql-csv" class="btn ghost small" type="button" title="Download every row of the result as CSV">Download CSV</button>
+        </div>
+        <details id="sql-access" class="sqlaccess" hidden>
+          <summary>Access SQL <span id="sql-access-note" class="tablemeta"></span></summary>
+          <pre id="sql-access-text" class="mono"></pre>
+        </details>
+        <p id="sql-note" class="sqlnote" hidden></p>
+        <div id="sql-params" class="sqlparams" hidden></div>
+        <textarea id="sql-editor" class="mono" spellcheck="false" rows="6" aria-label="SQL query"></textarea>
+        <p class="sqlhint">SQLite SQL on a copy in memory — your file is never changed. Ctrl+Enter runs. Click a table to insert its name. Access functions such as Nz, Mid, Year and DatePart work; Yes/No values are -1 and 0, as in Access.</p>
+        <div id="sql-status" class="sqlstatus" role="status"></div>
+        <div id="sql-out" class="sqlout"></div>
       </div>
       <div id="schema" class="schema" hidden>
         <div class="schema-cols">

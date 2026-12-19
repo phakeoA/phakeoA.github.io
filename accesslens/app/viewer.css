@@ -153,3 +153,39 @@ dialog .row.wrap { flex-wrap: wrap; justify-content: flex-start; }
 .sidefoot { margin-top: 10px; padding: 10px 6px 2px; border-top: 1px solid var(--line); font-size: 0.8rem; }
 .sidefoot a { color: var(--muted); text-decoration: none; }
 .sidefoot a:hover, .sidefoot a:focus-visible { color: var(--accent); text-decoration: underline; }
+
+/* ---- v1.3: SQL console + saved queries ---- */
+.sidehead { font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 600; margin: 12px 8px 4px; display: flex; justify-content: space-between; }
+#tables-head { margin-top: 2px; }
+#queries { list-style: none; margin: 0; padding: 0; }
+#queries li { display: flex; justify-content: space-between; gap: 8px; padding: 5px 8px; border-radius: 5px; cursor: pointer; font-size: 0.88rem; }
+#queries li:hover { background: var(--card); }
+#queries li.active { background: var(--accent); color: var(--accent-ink); }
+#queries li .n { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#queries li .t { flex: 0 0 auto; font-size: 0.72rem; opacity: 0.75; }
+.newtag { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.05em; background: var(--warn); color: var(--accent-ink); border-radius: 999px; padding: 0 6px; margin-left: 4px; vertical-align: 1px; }
+.sqlview { flex: 1; overflow: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 8px; min-height: 0; }
+.sqlbar { display: flex; align-items: center; gap: 10px; }
+.sqlbar h2 { font-size: 0.95rem; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#sql-editor { width: 100%; min-height: 110px; resize: vertical; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 6px; padding: 8px 10px; line-height: 1.45; }
+#sql-editor:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.sqlhint { margin: 0; font-size: 0.76rem; color: var(--muted); }
+.sqlnote { margin: 0; padding: 8px 10px; border: 1px solid var(--warn); background: var(--warn-bg); border-radius: 6px; font-size: 0.85rem; }
+.sqlaccess { border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.sqlaccess summary { cursor: pointer; padding: 6px 10px; font-size: 0.82rem; font-weight: 600; }
+.sqlaccess pre { margin: 0; padding: 8px 10px 10px; border-top: 1px solid var(--line); white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow: auto; }
+.sqlparams { display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: flex-end; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--card); }
+.sqlparams label { display: flex; flex-direction: column; gap: 3px; font-size: 0.78rem; color: var(--muted); }
+.sqlparams input { background: var(--paper); color: var(--ink); border: 1px solid var(--line); border-radius: 5px; padding: 5px 8px; font: inherit; min-width: 170px; }
+.sqlstatus { font-size: 0.85rem; display: flex; gap: 10px; align-items: center; flex-wrap: wrap; min-height: 1.4em; }
+.sqlstatus.err { color: var(--err); }
+.sqlstatus .upsell { color: var(--muted); }
+.sqlout { overflow: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--card); flex: 1 1 auto; min-height: 120px; }
+.sqlout:empty { display: none; }
+.sqlout table { border-collapse: collapse; font-size: 0.8rem; width: max-content; min-width: 100%; }
+.sqlout th, .sqlout td { text-align: left; padding: 4px 10px; border-bottom: 1px solid var(--line); border-right: 1px solid var(--line); white-space: nowrap; max-width: 320px; overflow: hidden; text-overflow: ellipsis; font-variant-numeric: tabular-nums; }
+.sqlout th { position: sticky; top: 0; background: var(--grid-head); font-size: 0.7rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sqlout td.null { color: var(--muted); font-style: italic; }
+.sqlout tr.more td { color: var(--muted); font-style: italic; text-align: center; }
+#sidebar.sqlmode #tables li.active { background: none; color: inherit; }
+#sidebar.sqlmode #tables li:hover { background: var(--card); }

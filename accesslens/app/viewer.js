@@ -60,6 +60,9 @@
     inflight: new Set(),
     searchMode: false, searchRows: [],
     lastOpen: null, lastBytes: null,   // the last SUCCESSFUL open, for restoreAfterFailedOpen()
+    queries: [],           // v1.3: saved Access queries of the open file (worker: accessql.mjs)
+    activeQuery: null,     // the saved query shown in the SQL view, or null for typed SQL
+    lastSqlRun: null,      // { sql } or { query, params } — what Download CSV re-runs
   };
   // Bumped on every table selection and file open. A worker reply that arrives after that
   // (a page or search for the previous table or the previous FILE) is dropped instead of
@@ -96,7 +99,10 @@
       // A newly opened database must not inherit the previous one's screen. Leaving the
       // results view up showed matches from a file that is no longer open, and its
       // "Open in table" buttons pointed at tables that no longer exist.
-      if (state.view !== 'data') setView('data');
+      // (A worker restart re-reads the SAME file: a SQL view that was stopped mid-query stays put.)
+      if (state.view !== 'data' && !(opts.reopen && state.view === 'sql')) setView('data');
+      state.queries = Array.isArray(res.queries) ? res.queries : [];
+      if (!opts.reopen) resetSqlView();
       $('#scope').value = 'table';
       $('#search').placeholder = 'Search this table… (Enter)';
       window.__AL.state = 'open';
@@ -319,6 +325,201 @@
     ul.innerHTML = res.tables.map(t =>
       `<li data-t="${esc(t.name)}"><span class="n" title="${esc(t.name)}">${esc(t.name)}</span><span class="c">${t.rowCount.toLocaleString()}</span></li>`
     ).join('');
+    renderQueries();
+    $('#btn-console').disabled = !res.tables.length;
+  }
+
+  // ---- v1.3: saved queries + SQL console ----------------------------------------
+  // The worker rebuilt each saved query's Access SQL from MSysQueries and translated it to
+  // SQLite. Free shows the first ALGate.FREE_QUERY_ROWS rows of any result; Pro shows them all
+  // and downloads them (one rule, any database size).
+  const SQL_SEEN_KEY = 'al.sqlSeen';
+  function renderQueries() {
+    const qs = state.queries;
+    $('#queries-box').hidden = !qs.length;
+    $('#tables-head').hidden = !qs.length;
+    $('#queries-count').textContent = qs.length ? String(qs.length) : '';
+    $('#queries').innerHTML = qs.map(q =>
+      `<li data-q="${esc(q.name)}" title="${esc(q.name)} — ${esc(q.typeName)} query"><span class="n">${esc(q.name)}</span>` +
+      (q.typeName !== 'Select' ? `<span class="t">${esc(q.typeName)}</span>` : '') + `</li>`).join('');
+    markQueryActive();
+  }
+  function markQueryActive() {
+    const name = state.view === 'sql' && state.activeQuery ? state.activeQuery.name : null;
+    document.querySelectorAll('#queries li').forEach(li => li.classList.toggle('active', li.dataset.q === name));
+  }
+  function resetSqlView() {
+    state.activeQuery = null; state.lastSqlRun = null;
+    $('#sql-editor').value = '';
+    $('#sql-title').textContent = 'SQL';
+    $('#sql-type').hidden = true;
+    $('#sql-access').hidden = true;
+    $('#sql-note').hidden = true;
+    $('#sql-params').hidden = true; $('#sql-params').innerHTML = '';
+    setSqlStatus('');
+    $('#sql-out').innerHTML = '';
+    window.__AL.lastSql = null;
+  }
+  function setSqlStatus(html, isErr) {
+    const s = $('#sql-status');
+    s.innerHTML = html;
+    s.classList.toggle('err', !!isErr);
+  }
+  function markSqlSeen() {
+    if (!$('#sql-new').hidden) {
+      try { localStorage.setItem(SQL_SEEN_KEY, '1'); } catch { /* storage blocked: the tag just stays */ }
+      $('#sql-new').hidden = true;
+    }
+  }
+  function openSqlView() {
+    setView('sql');
+    if (!$('#sql-editor').value.trim() && !state.activeQuery) {
+      const t = state.current || (state.tables[0] && state.tables[0].name);
+      if (t) $('#sql-editor').value = `SELECT * FROM [${t}];`;
+    }
+    $('#sql-editor').focus();
+  }
+  function insertIntoEditor(text) {
+    const ed = $('#sql-editor');
+    const a = ed.selectionStart ?? ed.value.length, b = ed.selectionEnd ?? ed.value.length;
+    ed.value = ed.value.slice(0, a) + text + ed.value.slice(b);
+    ed.selectionStart = ed.selectionEnd = a + text.length;
+    ed.focus();
+  }
+  function openQuery(name) {
+    const q = state.queries.find(x => x.name === name);
+    if (!q) return;
+    if (busy()) return toast('Please wait for the current job to finish.', true);
+    setView('sql');
+    state.activeQuery = q;
+    markQueryActive();
+    $('#sql-title').textContent = q.name;
+    $('#sql-type').textContent = q.typeName + ' query';
+    $('#sql-type').hidden = false;
+    $('#sql-access').hidden = !q.accessSql;
+    $('#sql-access-text').textContent = q.accessSql || '';
+    $('#sql-access-note').textContent = q.accessSql ? '(rebuilt from the database\'s query definition)' : '';
+    $('#sql-access').open = !q.runnable || !q.sqliteSql;
+    $('#sql-out').innerHTML = '';
+    setSqlStatus('');
+    // Parameter boxes for queries that ask for values (a PARAMETERS clause).
+    const box = $('#sql-params');
+    box.innerHTML = q.params.map((p, i) =>
+      `<label>${esc(p.name)}${p.type && p.type !== 'Value' ? ` <span class="tablemeta">(${esc(p.type === 'DateTime' ? 'date, e.g. 1/31/1995' : p.type)})</span>` : ''}` +
+      `<input id="sql-param-${i}" data-i="${i}" type="text" autocomplete="off"></label>`).join('');
+    box.hidden = !(q.runnable && q.params.length);
+    let note = '';
+    if (!q.runnable) note = q.note;
+    else if (!q.sqliteSql) note = `This query cannot run here: ${q.translateError}.`;
+    else note = 'Translated from Access SQL to SQLite. Most queries return the same rows; date arithmetic, Format() and a few Access-only features can differ, so check the result before relying on it.';
+    $('#sql-note').textContent = note;
+    $('#sql-note').hidden = !note;
+    $('#sql-editor').value = q.sqliteSql || '';
+    window.__AL.activeQuery = q.name;
+    if (q.runnable && q.sqliteSql && !q.params.length) runSql();
+    else if (q.params.length) { const first = $('#sql-param-0'); if (first) first.focus(); }
+  }
+  // What to run: a saved query with parameter values (translated in the worker, so values are
+  // quoted correctly) while its SQL is untouched; otherwise exactly what is in the editor.
+  function sqlRequest() {
+    const sql = $('#sql-editor').value.trim();
+    const q = state.activeQuery;
+    if (q && q.params.length && q.sqliteSql && sql === q.sqliteSql.trim()) {
+      const params = q.params.map((p, i) => ({ name: p.name, type: p.type, value: ($(`#sql-param-${i}`) || {}).value || '' }));
+      const missing = params.find(p => !String(p.value).trim());
+      if (missing) return { error: `Enter a value for “${missing.name}” first.` };
+      return { query: q.name, params };
+    }
+    if (!sql) return { error: 'Type a query first — for example SELECT * FROM [TableName];' };
+    return { sql };
+  }
+  function cellHtml(v) {
+    if (v === null || v === undefined) return '<td class="null"></td>';
+    const s = String(v);
+    return `<td title="${esc(s)}">${esc(s)}</td>`;
+  }
+  function renderSqlResult(res) {
+    const isPro = !!state.pro;
+    const n = res.total;
+    const more = res.capped ? `${n.toLocaleString()}+` : n.toLocaleString();
+    if (!res.columns.length) {
+      $('#sql-out').innerHTML = '';
+      setSqlStatus(`Done — ${res.changes.toLocaleString()} row${res.changes === 1 ? '' : 's'} changed in the in-memory copy (your file is untouched).`);
+      return;
+    }
+    const shown = res.rows.length;
+    $('#sql-out').innerHTML = `<table><thead><tr>${res.columns.map(c => `<th title="${esc(c)}">${esc(c)}</th>`).join('')}</tr></thead><tbody>` +
+      res.rows.map(r => `<tr>${r.map(cellHtml).join('')}</tr>`).join('') +
+      (shown < n ? `<tr class="more"><td colspan="${res.columns.length}">${(n - shown).toLocaleString()}${res.capped ? '+' : ''} more row${n - shown === 1 ? '' : 's'}</td></tr>` : '') +
+      `</tbody></table>`;
+    let status = `${more} row${n === 1 ? '' : 's'}`;
+    if (shown < n && !isPro) {
+      status = `Showing the first ${shown} of ${more} rows.<span class="upsell">Pro shows every row and downloads the result as CSV.</span>` +
+        `<button id="sql-pro" class="btn ghost small" type="button">About Pro</button>`;
+    } else if (shown < n) status = `Showing the first ${shown.toLocaleString()} of ${more} rows — Download CSV has all of them.`;
+    setSqlStatus(status);
+    const b = $('#sql-pro');
+    if (b) b.addEventListener('click', () => showWall('query'));
+  }
+  async function runSql() {
+    if (!state.tables.length) return;
+    if (busy()) return toast('Please wait for the current job to finish.', true);
+    const req = sqlRequest();
+    if (req.error) return setSqlStatus(esc(req.error), true);
+    setSqlStatus('Running…');
+    const p = call('sqlRun', { ...req, maxRows: ALGate.queryRowLimit(!!state.pro) }, null, (pr) => {
+      setSqlStatus(`Preparing the SQL console — copying ${esc(pr.label)} into memory…`);
+      showProgress(pr);
+    });
+    sqlJob = p.id;
+    $('#sql-run').disabled = true;
+    try {
+      const res = await p;
+      state.lastSqlRun = req;
+      window.__AL.lastSql = { columns: res.columns.length, shown: res.rows.length, total: res.total, changes: res.changes, error: null };
+      renderSqlResult(res);
+    } catch (m) {
+      if (m.error === 'worker restarted') return;   // stopped by the user; restartWorker already said so
+      window.__AL.lastSql = { error: m.error };
+      $('#sql-out').innerHTML = '';
+      if (m.cancelled) setSqlStatus('Stopped.');
+      else if (m.fatal) {
+        setSqlStatus('This database is too large for the SQL console in this browser tab (its database engine has a fixed amount of memory). Viewing and exporting to CSV or Excel still work.', true);
+        await restartWorker();
+      } else {
+        const hint = req.query || (state.activeQuery && $('#sql-editor').value.trim() === (state.activeQuery.sqliteSql || '').trim())
+          ? ' This query was translated from Access SQL; some Access features do not carry over.' : '';
+        setSqlStatus(esc('SQLite: ' + m.error) + esc(hint), true);
+      }
+    } finally {
+      sqlJob = null;
+      showProgress(null);
+      $('#sql-run').disabled = false;
+    }
+  }
+  async function downloadSqlCsv() {
+    if (!state.tables.length) return;
+    if (!state.pro) return showWall('querycsv');
+    if (busy()) return toast('Please wait for the current job to finish.', true);
+    const req = sqlRequest();
+    if (req.error) return setSqlStatus(esc(req.error), true);
+    const p = call('sqlCsv', req, null, showProgress);
+    sqlJob = p.id;
+    try {
+      const res = await p;
+      const base = (state.activeQuery ? state.activeQuery.name : 'query').replace(/[^\w\- ]+/g, '_') || 'query';
+      saveBytes(res.csv, base + '.csv', 'text/csv;charset=utf-8');
+      toast(`CSV downloaded — ${res.rows.toLocaleString()} row${res.rows === 1 ? '' : 's'}.`, true);
+      window.__AL.lastExport = { kind: 'sqlcsv', bytes: res.csv.length, rows: res.rows };
+      maybeAskRating();
+    } catch (m) {
+      if (m.error === 'worker restarted') return;
+      if (m.fatal) { setSqlStatus('This database is too large for the SQL console in this browser tab.', true); await restartWorker(); }
+      else setSqlStatus(esc('SQLite: ' + m.error), true);
+    } finally {
+      sqlJob = null;
+      showProgress(null);
+    }
   }
 
   async function selectTable(name) {
@@ -399,8 +600,17 @@
     $('#grid').hidden = v !== 'data';
     $('#schema').hidden = v !== 'schema';
     $('#results').hidden = v !== 'results';
+    $('#sqlview').hidden = v !== 'sql';
     $('#btn-schema').textContent = v === 'schema' ? 'Data' : 'Schema';
     $('#btn-schema').classList.toggle('on', v === 'schema');
+    $('#btn-console').classList.toggle('on', v === 'sql');
+    // In the SQL view the table list inserts names, so no table reads as "selected", and the
+    // toolbar's "Orders — 830 rows" line (about the grid) is hidden.
+    $('#sidebar').classList.toggle('sqlmode', v === 'sql');
+    $('#tablemeta').hidden = v === 'sql';
+    // The SQL view keeps its query (and its saved-query header) while the user looks at a table.
+    markQueryActive();
+    if (v === 'sql') markSqlSeen();
     if (v === 'schema') renderSchema();
     else if (v === 'data') renderWindow();
   }
@@ -577,22 +787,25 @@
     const pb = $('#btn-pro');
     if (pb) {
       pb.hidden = !state.tables.length;
-      pb.textContent = state.pro ? 'Pro ✓' : locked ? `Get Pro ${ALLicense.price()}` : 'Pro…';
+      // v1.3: Pro now adds something at every database size, so the button says what it is.
+      pb.textContent = state.pro ? 'Pro ✓' : locked ? `Get Pro ${ALLicense.price()}` : 'Pro';
       pb.classList.toggle('pro', locked && !state.pro);
       pb.title = state.pro
         ? 'Pro is active on this browser. Thank you.'
         : locked ? 'Whole-database export and all-tables search need Pro for a database this size'
-                 : 'This database is within the free limits — everything is unlocked';
+                 : 'What Pro adds: full SQL query results with CSV download';
     }
   }
 
   function showWall(action) {
     state.pendingAction = action;
     const gated = !!(state.gate && state.gate.needsPro);
+    const isQuery = ALGate.QUERY_ACTIONS.includes(action);
     $('#pro-title').textContent = state.pro ? 'Pro is active'
-      : !gated ? 'About Pro'
+      : isQuery ? (action === 'querycsv' ? 'Downloading query results' : 'Full query results')
+      : !gated || !action ? 'About Pro'
       : action === 'searchAll' ? 'Searching every table' : 'Exporting the whole database';
-    $('#pro-why').textContent = ALGate.proMessage(state.gate, ALLicense.price());
+    $('#pro-why').textContent = ALGate.proMessage(state.gate, ALLicense.price(), {}, action);
     $('#pro-buy').hidden = !ALLicense.isConfigured() || !!state.pro;
     // Shown exactly when the Buy button is — the Business choice is made on the Payhip page.
     // Wording mirrors store/licence_terms.md — the licence, not the code, makes Business required.
@@ -628,6 +841,8 @@
       const next = state.pendingAction;
       state.pendingAction = null;
       if (next === 'searchAll') { const q = $('#search').value.trim(); if (q) runSearchAll(q); }
+      else if (next === 'query') runSql();
+      else if (next === 'querycsv') downloadSqlCsv();
       else if (next) runExport(next);
     } finally {
       activating = false;
@@ -639,7 +854,8 @@
   const EXPORT_BTNS = ['#btn-csv', '#btn-zip', '#btn-xlsx', '#btn-sqlite', '#btn-sql'];
   let exportJob = null;  // worker message id of the export in flight
   let searchJob = null;  // worker message id of a cross-table search in flight
-  const busy = () => exportJob !== null || searchJob !== null;
+  let sqlJob = null;     // worker message id of a SQL console run / CSV in flight (v1.3)
+  const busy = () => exportJob !== null || searchJob !== null || sqlJob !== null;
 
   function baseName() {
     return (state.fileName || 'database').replace(/\.(mdb|accdb)$/i, '').replace(/[^\w\- ]+/g, '_') || 'database';
@@ -713,6 +929,14 @@
   }
   // One job at a time (see busy()), so this always targets the right one.
   function cancelExport() {
+    if (sqlJob !== null) {
+      // A running SQLite statement cannot be interrupted from outside, so stopping a query means
+      // replacing the worker (it re-reads the open file; the console copy is rebuilt on next use).
+      sqlJob = null;
+      setSqlStatus('Stopped.');
+      restartWorker();
+      return;
+    }
     const job = exportJob !== null ? exportJob : searchJob;
     if (job !== null) worker.postMessage({ op: 'cancel', target: job });
   }
@@ -788,8 +1012,25 @@
   });
   $('#tables').addEventListener('click', (e) => {
     const li = e.target.closest('li');
-    if (li) selectTable(li.dataset.t);
+    if (!li) return;
+    // In the SQL view a table click writes its name into the query instead of leaving the view.
+    if (state.view === 'sql') return insertIntoEditor(`[${li.dataset.t}]`);
+    selectTable(li.dataset.t);
   });
+  $('#queries').addEventListener('click', (e) => {
+    const li = e.target.closest('li');
+    if (li) openQuery(li.dataset.q);
+  });
+  $('#btn-console').addEventListener('click', () => (state.view === 'sql' ? setView('data') : openSqlView()));
+  $('#sql-run').addEventListener('click', runSql);
+  $('#sql-csv').addEventListener('click', downloadSqlCsv);
+  $('#sql-editor').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) { e.preventDefault(); runSql(); }
+  });
+  $('#sql-params').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); runSql(); }
+  });
+  try { $('#sql-new').hidden = localStorage.getItem(SQL_SEEN_KEY) === '1'; } catch { $('#sql-new').hidden = true; }
   $('#btn-schema').addEventListener('click', () => setView(state.view === 'schema' ? 'data' : 'schema'));
   $('#rels').addEventListener('click', (e) => {
     const a = e.target.closest('a[data-t]');

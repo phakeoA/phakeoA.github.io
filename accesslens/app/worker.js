@@ -117,8 +117,8 @@
         }
         return arr;
       }
-      function tripletToBase64(num) {
-        return lookup[num >> 18 & 63] + lookup[num >> 12 & 63] + lookup[num >> 6 & 63] + lookup[num & 63];
+      function tripletToBase64(num2) {
+        return lookup[num2 >> 18 & 63] + lookup[num2 >> 12 & 63] + lookup[num2 >> 6 & 63] + lookup[num2 & 63];
       }
       function encodeChunk(uint8, start, end) {
         var tmp;
@@ -679,11 +679,11 @@
         return Buffer3.compare(this, b) === 0;
       };
       Buffer3.prototype.inspect = function inspect() {
-        let str = "";
+        let str2 = "";
         const max = exports2.INSPECT_MAX_BYTES;
-        str = this.toString("hex", 0, max).replace(/(.{2})/g, "$1 ").trim();
-        if (this.length > max) str += " ... ";
-        return "<Buffer " + str + ">";
+        str2 = this.toString("hex", 0, max).replace(/(.{2})/g, "$1 ").trim();
+        if (this.length > max) str2 += " ... ";
+        return "<Buffer " + str2 + ">";
       };
       if (customInspectSymbol) {
         Buffer3.prototype[customInspectSymbol] = Buffer3.prototype.inspect;
@@ -742,7 +742,7 @@
         if (y < x2) return 1;
         return 0;
       };
-      function bidirectionalIndexOf(buffer, val, byteOffset, encoding, dir) {
+      function bidirectionalIndexOf(buffer, val2, byteOffset, encoding, dir) {
         if (buffer.length === 0) return -1;
         if (typeof byteOffset === "string") {
           encoding = byteOffset;
@@ -764,35 +764,35 @@
           if (dir) byteOffset = 0;
           else return -1;
         }
-        if (typeof val === "string") {
-          val = Buffer3.from(val, encoding);
+        if (typeof val2 === "string") {
+          val2 = Buffer3.from(val2, encoding);
         }
-        if (Buffer3.isBuffer(val)) {
-          if (val.length === 0) {
+        if (Buffer3.isBuffer(val2)) {
+          if (val2.length === 0) {
             return -1;
           }
-          return arrayIndexOf(buffer, val, byteOffset, encoding, dir);
-        } else if (typeof val === "number") {
-          val = val & 255;
+          return arrayIndexOf(buffer, val2, byteOffset, encoding, dir);
+        } else if (typeof val2 === "number") {
+          val2 = val2 & 255;
           if (typeof Uint8Array.prototype.indexOf === "function") {
             if (dir) {
-              return Uint8Array.prototype.indexOf.call(buffer, val, byteOffset);
+              return Uint8Array.prototype.indexOf.call(buffer, val2, byteOffset);
             } else {
-              return Uint8Array.prototype.lastIndexOf.call(buffer, val, byteOffset);
+              return Uint8Array.prototype.lastIndexOf.call(buffer, val2, byteOffset);
             }
           }
-          return arrayIndexOf(buffer, [val], byteOffset, encoding, dir);
+          return arrayIndexOf(buffer, [val2], byteOffset, encoding, dir);
         }
         throw new TypeError("val must be string, number or Buffer");
       }
-      function arrayIndexOf(arr, val, byteOffset, encoding, dir) {
+      function arrayIndexOf(arr, val2, byteOffset, encoding, dir) {
         let indexSize = 1;
         let arrLength = arr.length;
-        let valLength = val.length;
+        let valLength = val2.length;
         if (encoding !== void 0) {
           encoding = String(encoding).toLowerCase();
           if (encoding === "ucs2" || encoding === "ucs-2" || encoding === "utf16le" || encoding === "utf-16le") {
-            if (arr.length < 2 || val.length < 2) {
+            if (arr.length < 2 || val2.length < 2) {
               return -1;
             }
             indexSize = 2;
@@ -812,7 +812,7 @@
         if (dir) {
           let foundIndex = -1;
           for (i2 = byteOffset; i2 < arrLength; i2++) {
-            if (read(arr, i2) === read(val, foundIndex === -1 ? 0 : i2 - foundIndex)) {
+            if (read(arr, i2) === read(val2, foundIndex === -1 ? 0 : i2 - foundIndex)) {
               if (foundIndex === -1) foundIndex = i2;
               if (i2 - foundIndex + 1 === valLength) return foundIndex * indexSize;
             } else {
@@ -825,7 +825,7 @@
           for (i2 = byteOffset; i2 >= 0; i2--) {
             let found = true;
             for (let j = 0; j < valLength; j++) {
-              if (read(arr, i2 + j) !== read(val, j)) {
+              if (read(arr, i2 + j) !== read(val2, j)) {
                 found = false;
                 break;
               }
@@ -835,14 +835,14 @@
         }
         return -1;
       }
-      Buffer3.prototype.includes = function includes(val, byteOffset, encoding) {
-        return this.indexOf(val, byteOffset, encoding) !== -1;
+      Buffer3.prototype.includes = function includes(val2, byteOffset, encoding) {
+        return this.indexOf(val2, byteOffset, encoding) !== -1;
       };
-      Buffer3.prototype.indexOf = function indexOf(val, byteOffset, encoding) {
-        return bidirectionalIndexOf(this, val, byteOffset, encoding, true);
+      Buffer3.prototype.indexOf = function indexOf(val2, byteOffset, encoding) {
+        return bidirectionalIndexOf(this, val2, byteOffset, encoding, true);
       };
-      Buffer3.prototype.lastIndexOf = function lastIndexOf(val, byteOffset, encoding) {
-        return bidirectionalIndexOf(this, val, byteOffset, encoding, false);
+      Buffer3.prototype.lastIndexOf = function lastIndexOf(val2, byteOffset, encoding) {
+        return bidirectionalIndexOf(this, val2, byteOffset, encoding, false);
       };
       function hexWrite(buf, string, offset, length) {
         offset = Number(offset) || 0;
@@ -1086,13 +1086,13 @@
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
         if (!noAssert) checkOffset(offset, byteLength2, this.length);
-        let val = this[offset];
+        let val2 = this[offset];
         let mul = 1;
         let i2 = 0;
         while (++i2 < byteLength2 && (mul *= 256)) {
-          val += this[offset + i2] * mul;
+          val2 += this[offset + i2] * mul;
         }
-        return val;
+        return val2;
       };
       Buffer3.prototype.readUintBE = Buffer3.prototype.readUIntBE = function readUIntBE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
@@ -1100,12 +1100,12 @@
         if (!noAssert) {
           checkOffset(offset, byteLength2, this.length);
         }
-        let val = this[offset + --byteLength2];
+        let val2 = this[offset + --byteLength2];
         let mul = 1;
         while (byteLength2 > 0 && (mul *= 256)) {
-          val += this[offset + --byteLength2] * mul;
+          val2 += this[offset + --byteLength2] * mul;
         }
-        return val;
+        return val2;
       };
       Buffer3.prototype.readUint8 = Buffer3.prototype.readUInt8 = function readUInt8(offset, noAssert) {
         offset = offset >>> 0;
@@ -1160,15 +1160,15 @@
         offset = offset >>> 0;
         byteLength2 = byteLength2 >>> 0;
         if (!noAssert) checkOffset(offset, byteLength2, this.length);
-        let val = this[offset];
+        let val2 = this[offset];
         let mul = 1;
         let i2 = 0;
         while (++i2 < byteLength2 && (mul *= 256)) {
-          val += this[offset + i2] * mul;
+          val2 += this[offset + i2] * mul;
         }
         mul *= 128;
-        if (val >= mul) val -= Math.pow(2, 8 * byteLength2);
-        return val;
+        if (val2 >= mul) val2 -= Math.pow(2, 8 * byteLength2);
+        return val2;
       };
       Buffer3.prototype.readIntBE = function readIntBE(offset, byteLength2, noAssert) {
         offset = offset >>> 0;
@@ -1176,13 +1176,13 @@
         if (!noAssert) checkOffset(offset, byteLength2, this.length);
         let i2 = byteLength2;
         let mul = 1;
-        let val = this[offset + --i2];
+        let val2 = this[offset + --i2];
         while (i2 > 0 && (mul *= 256)) {
-          val += this[offset + --i2] * mul;
+          val2 += this[offset + --i2] * mul;
         }
         mul *= 128;
-        if (val >= mul) val -= Math.pow(2, 8 * byteLength2);
-        return val;
+        if (val2 >= mul) val2 -= Math.pow(2, 8 * byteLength2);
+        return val2;
       };
       Buffer3.prototype.readInt8 = function readInt8(offset, noAssert) {
         offset = offset >>> 0;
@@ -1193,14 +1193,14 @@
       Buffer3.prototype.readInt16LE = function readInt16LE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 2, this.length);
-        const val = this[offset] | this[offset + 1] << 8;
-        return val & 32768 ? val | 4294901760 : val;
+        const val2 = this[offset] | this[offset + 1] << 8;
+        return val2 & 32768 ? val2 | 4294901760 : val2;
       };
       Buffer3.prototype.readInt16BE = function readInt16BE(offset, noAssert) {
         offset = offset >>> 0;
         if (!noAssert) checkOffset(offset, 2, this.length);
-        const val = this[offset + 1] | this[offset] << 8;
-        return val & 32768 ? val | 4294901760 : val;
+        const val2 = this[offset + 1] | this[offset] << 8;
+        return val2 & 32768 ? val2 | 4294901760 : val2;
       };
       Buffer3.prototype.readInt32LE = function readInt32LE(offset, noAssert) {
         offset = offset >>> 0;
@@ -1220,8 +1220,8 @@
         if (first === void 0 || last === void 0) {
           boundsError(offset, this.length - 8);
         }
-        const val = this[offset + 4] + this[offset + 5] * 2 ** 8 + this[offset + 6] * 2 ** 16 + (last << 24);
-        return (BigInt(val) << BigInt(32)) + BigInt(first + this[++offset] * 2 ** 8 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 24);
+        const val2 = this[offset + 4] + this[offset + 5] * 2 ** 8 + this[offset + 6] * 2 ** 16 + (last << 24);
+        return (BigInt(val2) << BigInt(32)) + BigInt(first + this[++offset] * 2 ** 8 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 24);
       });
       Buffer3.prototype.readBigInt64BE = defineBigIntMethod(function readBigInt64BE(offset) {
         offset = offset >>> 0;
@@ -1231,9 +1231,9 @@
         if (first === void 0 || last === void 0) {
           boundsError(offset, this.length - 8);
         }
-        const val = (first << 24) + // Overflow
+        const val2 = (first << 24) + // Overflow
         this[++offset] * 2 ** 16 + this[++offset] * 2 ** 8 + this[++offset];
-        return (BigInt(val) << BigInt(32)) + BigInt(this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 8 + last);
+        return (BigInt(val2) << BigInt(32)) + BigInt(this[++offset] * 2 ** 24 + this[++offset] * 2 ** 16 + this[++offset] * 2 ** 8 + last);
       });
       Buffer3.prototype.readFloatLE = function readFloatLE(offset, noAssert) {
         offset = offset >>> 0;
@@ -1534,8 +1534,8 @@
         }
         return len;
       };
-      Buffer3.prototype.fill = function fill(val, start, end, encoding) {
-        if (typeof val === "string") {
+      Buffer3.prototype.fill = function fill(val2, start, end, encoding) {
+        if (typeof val2 === "string") {
           if (typeof start === "string") {
             encoding = start;
             start = 0;
@@ -1550,16 +1550,16 @@
           if (typeof encoding === "string" && !Buffer3.isEncoding(encoding)) {
             throw new TypeError("Unknown encoding: " + encoding);
           }
-          if (val.length === 1) {
-            const code = val.charCodeAt(0);
+          if (val2.length === 1) {
+            const code = val2.charCodeAt(0);
             if (encoding === "utf8" && code < 128 || encoding === "latin1") {
-              val = code;
+              val2 = code;
             }
           }
-        } else if (typeof val === "number") {
-          val = val & 255;
-        } else if (typeof val === "boolean") {
-          val = Number(val);
+        } else if (typeof val2 === "number") {
+          val2 = val2 & 255;
+        } else if (typeof val2 === "boolean") {
+          val2 = Number(val2);
         }
         if (start < 0 || this.length < start || this.length < end) {
           throw new RangeError("Out of range index");
@@ -1569,17 +1569,17 @@
         }
         start = start >>> 0;
         end = end === void 0 ? this.length : end >>> 0;
-        if (!val) val = 0;
+        if (!val2) val2 = 0;
         let i2;
-        if (typeof val === "number") {
+        if (typeof val2 === "number") {
           for (i2 = start; i2 < end; ++i2) {
-            this[i2] = val;
+            this[i2] = val2;
           }
         } else {
-          const bytes = Buffer3.isBuffer(val) ? val : Buffer3.from(val, encoding);
+          const bytes = Buffer3.isBuffer(val2) ? val2 : Buffer3.from(val2, encoding);
           const len = bytes.length;
           if (len === 0) {
-            throw new TypeError('The value "' + val + '" is invalid for argument "value"');
+            throw new TypeError('The value "' + val2 + '" is invalid for argument "value"');
           }
           for (i2 = 0; i2 < end - start; ++i2) {
             this[i2 + start] = bytes[i2 % len];
@@ -1636,8 +1636,8 @@
       );
       E(
         "ERR_OUT_OF_RANGE",
-        function(str, range, input) {
-          let msg = `The value of "${str}" is out of range.`;
+        function(str2, range, input) {
+          let msg = `The value of "${str2}" is out of range.`;
           let received = input;
           if (Number.isInteger(input) && Math.abs(input) > 2 ** 32) {
             received = addNumericalSeparator(String(input));
@@ -1653,14 +1653,14 @@
         },
         RangeError
       );
-      function addNumericalSeparator(val) {
+      function addNumericalSeparator(val2) {
         let res = "";
-        let i2 = val.length;
-        const start = val[0] === "-" ? 1 : 0;
+        let i2 = val2.length;
+        const start = val2[0] === "-" ? 1 : 0;
         for (; i2 >= start + 4; i2 -= 3) {
-          res = `_${val.slice(i2 - 3, i2)}${res}`;
+          res = `_${val2.slice(i2 - 3, i2)}${res}`;
         }
-        return `${val.slice(0, i2)}${res}`;
+        return `${val2.slice(0, i2)}${res}`;
       }
       function checkBounds(buf, offset, byteLength2) {
         validateNumber(offset, "offset");
@@ -1705,14 +1705,14 @@
         );
       }
       var INVALID_BASE64_RE = /[^+/0-9A-Za-z-_]/g;
-      function base64clean(str) {
-        str = str.split("=")[0];
-        str = str.trim().replace(INVALID_BASE64_RE, "");
-        if (str.length < 2) return "";
-        while (str.length % 4 !== 0) {
-          str = str + "=";
+      function base64clean(str2) {
+        str2 = str2.split("=")[0];
+        str2 = str2.trim().replace(INVALID_BASE64_RE, "");
+        if (str2.length < 2) return "";
+        while (str2.length % 4 !== 0) {
+          str2 = str2 + "=";
         }
-        return str;
+        return str2;
       }
       function utf8ToBytes(string, units) {
         units = units || Infinity;
@@ -1774,19 +1774,19 @@
         }
         return bytes;
       }
-      function asciiToBytes(str) {
+      function asciiToBytes(str2) {
         const byteArray = [];
-        for (let i2 = 0; i2 < str.length; ++i2) {
-          byteArray.push(str.charCodeAt(i2) & 255);
+        for (let i2 = 0; i2 < str2.length; ++i2) {
+          byteArray.push(str2.charCodeAt(i2) & 255);
         }
         return byteArray;
       }
-      function utf16leToBytes(str, units) {
+      function utf16leToBytes(str2, units) {
         let c, hi, lo;
         const byteArray = [];
-        for (let i2 = 0; i2 < str.length; ++i2) {
+        for (let i2 = 0; i2 < str2.length; ++i2) {
           if ((units -= 2) < 0) break;
-          c = str.charCodeAt(i2);
+          c = str2.charCodeAt(i2);
           hi = c >> 8;
           lo = c % 256;
           byteArray.push(lo);
@@ -1794,8 +1794,8 @@
         }
         return byteArray;
       }
-      function base64ToBytes(str) {
-        return base64.toByteArray(base64clean(str));
+      function base64ToBytes(str2) {
+        return base64.toByteArray(base64clean(str2));
       }
       function blitBuffer(src, dst, offset, length) {
         let i2;
@@ -1879,10 +1879,10 @@
         return self2._prev;
       };
       exports2.decrypt = function(self2, block) {
-        var pad = self2._prev;
+        var pad3 = self2._prev;
         self2._prev = block;
         var out = self2._cipher.decryptBlock(block);
-        return xor2(out, pad);
+        return xor2(out, pad3);
       };
     }
   });
@@ -1987,8 +1987,8 @@
       init_buffer_shim();
       var Buffer3 = require_safe_buffer().Buffer;
       function encryptByte(self2, byteParam, decrypt) {
-        var pad = self2._cipher.encryptBlock(self2._prev);
-        var out = pad[0] ^ byteParam;
+        var pad3 = self2._cipher.encryptBlock(self2._prev);
+        var out = pad3[0] ^ byteParam;
         self2._prev = Buffer3.concat([
           self2._prev.slice(1),
           Buffer3.from([decrypt ? byteParam : out])
@@ -2013,15 +2013,15 @@
       init_buffer_shim();
       var Buffer3 = require_safe_buffer().Buffer;
       function encryptByte(self2, byteParam, decrypt) {
-        var pad;
+        var pad3;
         var i2 = -1;
         var len = 8;
         var out = 0;
         var bit, value;
         while (++i2 < len) {
-          pad = self2._cipher.encryptBlock(self2._prev);
+          pad3 = self2._cipher.encryptBlock(self2._prev);
           bit = byteParam & 1 << 7 - i2 ? 128 : 0;
-          value = pad[0] ^ bit;
+          value = pad3[0] ^ bit;
           out += (value & 128) >> i2 % 8;
           self2._prev = shiftIn(self2._prev, decrypt ? bit : value);
         }
@@ -2062,9 +2062,9 @@
         while (self2._cache.length < chunk.length) {
           self2._cache = Buffer.concat([self2._cache, getBlock(self2)]);
         }
-        var pad = self2._cache.slice(0, chunk.length);
+        var pad3 = self2._cache.slice(0, chunk.length);
         self2._cache = self2._cache.slice(chunk.length);
-        return xor2(chunk, pad);
+        return xor2(chunk, pad3);
       };
     }
   });
@@ -2119,9 +2119,9 @@
           self2._cache.writeUInt32BE(out[2], offset + 8);
           self2._cache.writeUInt32BE(out[3], offset + 12);
         }
-        var pad = self2._cache.slice(0, chunk.length);
+        var pad3 = self2._cache.slice(0, chunk.length);
         self2._cache = self2._cache.slice(chunk.length);
-        return xor2(chunk, pad);
+        return xor2(chunk, pad3);
       };
     }
   });
@@ -3114,19 +3114,19 @@
             var ret = p.data;
             n -= ret.length;
             while (p = p.next) {
-              var str = p.data;
-              var nb = n > str.length ? str.length : n;
-              if (nb === str.length) ret += str;
-              else ret += str.slice(0, n);
+              var str2 = p.data;
+              var nb = n > str2.length ? str2.length : n;
+              if (nb === str2.length) ret += str2;
+              else ret += str2.slice(0, n);
               n -= nb;
               if (n === 0) {
-                if (nb === str.length) {
+                if (nb === str2.length) {
                   ++c;
                   if (p.next) this.head = p.next;
                   else this.head = this.tail = null;
                 } else {
                   this.head = p;
-                  p.data = str.slice(nb);
+                  p.data = str2.slice(nb);
                 }
                 break;
               }
@@ -3283,15 +3283,15 @@
         subClass.__proto__ = superClass;
       }
       var codes = {};
-      function createErrorType(code, message, Base) {
+      function createErrorType(code, message2, Base) {
         if (!Base) {
           Base = Error;
         }
         function getMessage(arg1, arg2, arg3) {
-          if (typeof message === "string") {
-            return message;
+          if (typeof message2 === "string") {
+            return message2;
           } else {
-            return message(arg1, arg2, arg3);
+            return message2(arg1, arg2, arg3);
           }
         }
         var NodeError = /* @__PURE__ */ (function(_Base) {
@@ -3322,23 +3322,23 @@
           return "of ".concat(thing, " ").concat(String(expected));
         }
       }
-      function startsWith(str, search, pos) {
-        return str.substr(!pos || pos < 0 ? 0 : +pos, search.length) === search;
+      function startsWith(str2, search, pos) {
+        return str2.substr(!pos || pos < 0 ? 0 : +pos, search.length) === search;
       }
-      function endsWith(str, search, this_len) {
-        if (this_len === void 0 || this_len > str.length) {
-          this_len = str.length;
+      function endsWith(str2, search, this_len) {
+        if (this_len === void 0 || this_len > str2.length) {
+          this_len = str2.length;
         }
-        return str.substring(this_len - search.length, this_len) === search;
+        return str2.substring(this_len - search.length, this_len) === search;
       }
-      function includes(str, search, start) {
+      function includes(str2, search, start) {
         if (typeof start !== "number") {
           start = 0;
         }
-        if (start + search.length > str.length) {
+        if (start + search.length > str2.length) {
           return false;
         } else {
-          return str.indexOf(search, start) !== -1;
+          return str2.indexOf(search, start) !== -1;
         }
       }
       createErrorType("ERR_INVALID_OPT_VALUE", function(name, value) {
@@ -3439,9 +3439,9 @@
         } catch (_) {
           return false;
         }
-        var val = globalThis.localStorage[name];
-        if (null == val) return false;
-        return String(val).toLowerCase() === "true";
+        var val2 = globalThis.localStorage[name];
+        if (null == val2) return false;
+        return String(val2).toLowerCase() === "true";
       }
     }
   });
@@ -5944,14 +5944,14 @@
         return arr;
       };
       var joiny = function(arr, joiner) {
-        var str = "";
+        var str2 = "";
         for (var i2 = 0; i2 < arr.length; i2 += 1) {
-          str += arr[i2];
+          str2 += arr[i2];
           if (i2 + 1 < arr.length) {
-            str += joiner;
+            str2 += joiner;
           }
         }
-        return str;
+        return str2;
       };
       module.exports = function bind(that) {
         var target = this;
@@ -6549,8 +6549,8 @@
           isDDA = function isDocumentDotAll(value) {
             if ((isIE68 || !value) && (typeof value === "undefined" || typeof value === "object")) {
               try {
-                var str = toStr.call(value);
-                return (str === ddaClass || str === ddaClass2 || str === ddaClass3 || str === objectClass) && value("") == null;
+                var str2 = toStr.call(value);
+                return (str2 === ddaClass || str2 === ddaClass2 || str2 === ddaClass3 || str2 === objectClass) && value("") == null;
               } catch (e) {
               }
             }
@@ -7311,9 +7311,9 @@
         }
         ghash.update(Buffer3.alloc(8, 0));
         var ivBits = len * 8;
-        var tail = Buffer3.alloc(8);
-        tail.writeUIntBE(ivBits, 0, 8);
-        ghash.update(tail);
+        var tail2 = Buffer3.alloc(8);
+        tail2.writeUIntBE(ivBits, 0, 8);
+        ghash.update(tail2);
         self2._finID = ghash.state;
         var out = Buffer3.from(self2._finID);
         incr32(out);
@@ -8903,19 +8903,19 @@
         var ret = p.data;
         n -= ret.length;
         while (p = p.next) {
-          var str = p.data;
-          var nb = n > str.length ? str.length : n;
-          if (nb === str.length) ret += str;
-          else ret += str.slice(0, n);
+          var str2 = p.data;
+          var nb = n > str2.length ? str2.length : n;
+          if (nb === str2.length) ret += str2;
+          else ret += str2.slice(0, n);
           n -= nb;
           if (n === 0) {
-            if (nb === str.length) {
+            if (nb === str2.length) {
               ++c;
               if (p.next) list.head = p.next;
               else list.head = list.tail = null;
             } else {
               list.head = p;
-              p.data = str.slice(nb);
+              p.data = str2.slice(nb);
             }
             break;
           }
@@ -10133,11 +10133,11 @@
         this._e = 3285377520;
         return this;
       };
-      function rotl5(num) {
-        return num << 5 | num >>> 27;
+      function rotl5(num2) {
+        return num2 << 5 | num2 >>> 27;
       }
-      function rotl30(num) {
-        return num << 30 | num >>> 2;
+      function rotl30(num2) {
+        return num2 << 30 | num2 >>> 2;
       }
       function ft(s, b, c, d) {
         if (s === 0) {
@@ -10218,14 +10218,14 @@
         this._e = 3285377520;
         return this;
       };
-      function rotl1(num) {
-        return num << 1 | num >>> 31;
+      function rotl1(num2) {
+        return num2 << 1 | num2 >>> 31;
       }
-      function rotl5(num) {
-        return num << 5 | num >>> 27;
+      function rotl5(num2) {
+        return num2 << 5 | num2 >>> 27;
       }
-      function rotl30(num) {
-        return num << 30 | num >>> 2;
+      function rotl30(num2) {
+        return num2 << 30 | num2 >>> 2;
       }
       function ft(s, b, c, d) {
         if (s === 0) {
@@ -14104,17 +14104,17 @@
     } while (--n);
   };
   var HASH = (s, prev, data) => (prev << s.hash_shift ^ data) & s.hash_mask;
-  var INSERT_STRING = (s, str) => {
+  var INSERT_STRING = (s, str2) => {
     let h;
     if (s.legacy_hash) {
-      h = s.ins_h = HASH(s, s.ins_h, s.window[str + MIN_MATCH - 1]);
+      h = s.ins_h = HASH(s, s.ins_h, s.window[str2 + MIN_MATCH - 1]);
     } else {
       const w = s.window;
-      const value = w[str] | w[str + 1] << 8 | w[str + 2] << 16 | w[str + 3] << 24;
+      const value = w[str2] | w[str2 + 1] << 8 | w[str2 + 2] << 16 | w[str2 + 3] << 24;
       h = s.ins_h = Math.imul(value, 66521) + 66521 >>> 16 & s.hash_mask;
     }
-    const hash_head = s.prev[str & s.w_mask] = s.head[h];
-    s.head[h] = str;
+    const hash_head = s.prev[str2 & s.w_mask] = s.head[h];
+    s.head[h] = str2;
     return hash_head;
   };
   var flush_pending = (strm) => {
@@ -14215,7 +14215,7 @@
   };
   var fill_window = (s) => {
     const _w_size = s.w_size;
-    let n, more, str;
+    let n, more, str2;
     do {
       more = s.window_size - s.lookahead - s.strstart;
       if (s.strstart >= _w_size + (_w_size - MIN_LOOKAHEAD)) {
@@ -14236,10 +14236,10 @@
       s.lookahead += n;
       if (!s.legacy_hash) {
         if (s.lookahead + s.insert > MIN_MATCH) {
-          str = s.strstart - s.insert;
+          str2 = s.strstart - s.insert;
           while (s.insert) {
-            INSERT_STRING(s, str);
-            str++;
+            INSERT_STRING(s, str2);
+            str2++;
             s.insert--;
             if (s.lookahead + s.insert <= MIN_MATCH) {
               break;
@@ -14247,12 +14247,12 @@
           }
         }
       } else if (s.lookahead + s.insert >= MIN_MATCH) {
-        str = s.strstart - s.insert;
-        s.ins_h = s.window[str];
-        s.ins_h = HASH(s, s.ins_h, s.window[str + 1]);
+        str2 = s.strstart - s.insert;
+        s.ins_h = s.window[str2];
+        s.ins_h = HASH(s, s.ins_h, s.window[str2 + 1]);
         while (s.insert) {
-          INSERT_STRING(s, str);
-          str++;
+          INSERT_STRING(s, str2);
+          str2++;
           s.insert--;
           if (s.lookahead + s.insert < MIN_MATCH) {
             break;
@@ -14968,7 +14968,7 @@
     if (s.status === NAME_STATE) {
       if (s.gzhead.name) {
         let beg = s.pending;
-        let val;
+        let val2;
         do {
           if (s.pending === s.pending_buf_size) {
             if (s.gzhead.hcrc && s.pending > beg) {
@@ -14982,12 +14982,12 @@
             beg = 0;
           }
           if (s.gzindex < s.gzhead.name.length) {
-            val = s.gzhead.name.charCodeAt(s.gzindex++) & 255;
+            val2 = s.gzhead.name.charCodeAt(s.gzindex++) & 255;
           } else {
-            val = 0;
+            val2 = 0;
           }
-          put_byte(s, val);
-        } while (val !== 0);
+          put_byte(s, val2);
+        } while (val2 !== 0);
         if (s.gzhead.hcrc && s.pending > beg) {
           strm.adler = crc32_1(strm.adler, s.pending_buf, s.pending - beg, beg);
         }
@@ -14998,7 +14998,7 @@
     if (s.status === COMMENT_STATE) {
       if (s.gzhead.comment) {
         let beg = s.pending;
-        let val;
+        let val2;
         do {
           if (s.pending === s.pending_buf_size) {
             if (s.gzhead.hcrc && s.pending > beg) {
@@ -15012,12 +15012,12 @@
             beg = 0;
           }
           if (s.gzindex < s.gzhead.comment.length) {
-            val = s.gzhead.comment.charCodeAt(s.gzindex++) & 255;
+            val2 = s.gzhead.comment.charCodeAt(s.gzindex++) & 255;
           } else {
-            val = 0;
+            val2 = 0;
           }
-          put_byte(s, val);
-        } while (val !== 0);
+          put_byte(s, val2);
+        } while (val2 !== 0);
         if (s.gzhead.hcrc && s.pending > beg) {
           strm.adler = crc32_1(strm.adler, s.pending_buf, s.pending - beg, beg);
         }
@@ -15143,13 +15143,13 @@
     strm.input = dictionary;
     fill_window(s);
     while (s.lookahead >= MIN_MATCH) {
-      let str = s.strstart;
+      let str2 = s.strstart;
       let n = s.lookahead - (MIN_MATCH - 1);
       do {
-        INSERT_STRING(s, str);
-        str++;
+        INSERT_STRING(s, str2);
+        str2++;
       } while (--n);
-      s.strstart = str;
+      s.strstart = str2;
       s.lookahead = MIN_MATCH - 1;
       fill_window(s);
     }
@@ -15234,15 +15234,15 @@
     _utf8len[q] = q >= 252 ? 6 : q >= 248 ? 5 : q >= 240 ? 4 : q >= 224 ? 3 : q >= 192 ? 2 : 1;
   }
   _utf8len[254] = _utf8len[255] = 1;
-  var string2buf = (str) => {
+  var string2buf = (str2) => {
     if (typeof TextEncoder === "function" && TextEncoder.prototype.encode) {
-      return new TextEncoder().encode(str);
+      return new TextEncoder().encode(str2);
     }
-    let buf, c, c2, m_pos, i2, str_len = str.length, buf_len = 0;
+    let buf, c, c2, m_pos, i2, str_len = str2.length, buf_len = 0;
     for (m_pos = 0; m_pos < str_len; m_pos++) {
-      c = str.charCodeAt(m_pos);
+      c = str2.charCodeAt(m_pos);
       if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-        c2 = str.charCodeAt(m_pos + 1);
+        c2 = str2.charCodeAt(m_pos + 1);
         if ((c2 & 64512) === 56320) {
           c = 65536 + (c - 55296 << 10) + (c2 - 56320);
           m_pos++;
@@ -15252,9 +15252,9 @@
     }
     buf = new Uint8Array(buf_len);
     for (i2 = 0, m_pos = 0; i2 < buf_len; m_pos++) {
-      c = str.charCodeAt(m_pos);
+      c = str2.charCodeAt(m_pos);
       if ((c & 64512) === 55296 && m_pos + 1 < str_len) {
-        c2 = str.charCodeAt(m_pos + 1);
+        c2 = str2.charCodeAt(m_pos + 1);
         if ((c2 & 64512) === 56320) {
           c = 65536 + (c - 55296 << 10) + (c2 - 56320);
           m_pos++;
@@ -17425,11 +17425,11 @@
         if (strm.avail_out === 0 || status === Z_STREAM_END || _flush_mode > 0) {
           if (this.options.to === "string") {
             let next_out_utf8 = strings.utf8border(strm.output, strm.next_out);
-            let tail = strm.next_out - next_out_utf8;
+            let tail2 = strm.next_out - next_out_utf8;
             let utf8str = strings.buf2string(strm.output, next_out_utf8);
-            strm.next_out = tail;
-            strm.avail_out = chunkSize - tail;
-            if (tail) strm.output.set(strm.output.subarray(next_out_utf8, next_out_utf8 + tail), 0);
+            strm.next_out = tail2;
+            strm.avail_out = chunkSize - tail2;
+            if (tail2) strm.output.set(strm.output.subarray(next_out_utf8, next_out_utf8 + tail2), 0);
             this.onData(utf8str);
           } else {
             this.onData(strm.output.length === strm.next_out ? strm.output : strm.output.subarray(0, strm.next_out));
@@ -18030,11 +18030,11 @@
     }
     return i2;
   }
-  function getErrorObject(code, message, lineNumber) {
+  function getErrorObject(code, message2, lineNumber) {
     return {
       err: {
         code,
-        msg: message,
+        msg: message2,
         line: lineNumber.line || lineNumber,
         col: lineNumber.col
       }
@@ -18149,9 +18149,9 @@
         if (typeof raw === "string") {
           out[key2] = raw;
         } else if (raw && typeof raw === "object" && raw.val !== void 0) {
-          const val = raw.val;
-          if (typeof val === "string") {
-            out[key2] = val;
+          const val2 = raw.val;
+          if (typeof val2 === "string") {
+            out[key2] = val2;
           }
         }
       }
@@ -18367,29 +18367,29 @@
      * @param {string} str
      * @returns {string}
      */
-    decode(str) {
-      if (typeof str !== "string" || str.length === 0) return str;
-      if (str.indexOf("&") === -1) return str;
-      const original = str;
+    decode(str2) {
+      if (typeof str2 !== "string" || str2.length === 0) return str2;
+      if (str2.indexOf("&") === -1) return str2;
+      const original = str2;
       const chunks = [];
-      const len = str.length;
+      const len = str2.length;
       let last = 0;
       let i2 = 0;
       const limitExpansions = this._maxTotalExpansions > 0;
       const limitLength = this._maxExpandedLength > 0;
       const checkLimits = limitExpansions || limitLength;
       while (i2 < len) {
-        if (str.charCodeAt(i2) !== 38) {
+        if (str2.charCodeAt(i2) !== 38) {
           i2++;
           continue;
         }
         let j = i2 + 1;
-        while (j < len && str.charCodeAt(j) !== 59 && j - i2 <= 32) j++;
-        if (j >= len || str.charCodeAt(j) !== 59) {
+        while (j < len && str2.charCodeAt(j) !== 59 && j - i2 <= 32) j++;
+        if (j >= len || str2.charCodeAt(j) !== 59) {
           i2++;
           continue;
         }
-        const token = str.slice(i2 + 1, j);
+        const token = str2.slice(i2 + 1, j);
         if (token.length === 0) {
           i2++;
           continue;
@@ -18421,7 +18421,7 @@
           i2++;
           continue;
         }
-        if (i2 > last) chunks.push(str.slice(last, i2));
+        if (i2 > last) chunks.push(str2.slice(last, i2));
         chunks.push(replacement);
         last = j + 1;
         i2 = last;
@@ -18447,8 +18447,8 @@
           }
         }
       }
-      if (last < len) chunks.push(str.slice(last));
-      const result = chunks.length === 0 ? str : chunks.join("");
+      if (last < len) chunks.push(str2.slice(last));
+      const result = chunks.length === 0 ? str2 : chunks.join("");
       return this._postCheck(result, original);
     }
     // -------------------------------------------------------------------------
@@ -18592,11 +18592,11 @@
       eNotation: true,
       unicode: false
     },
-    tagValueProcessor: function(tagName, val) {
-      return val;
+    tagValueProcessor: function(tagName, val2) {
+      return val2;
     },
-    attributeValueProcessor: function(attrName, val) {
-      return val;
+    attributeValueProcessor: function(attrName, val2) {
+      return val2;
     },
     stopNodes: [],
     //nested tags will not be parsed even for errors
@@ -18715,9 +18715,9 @@
       this.child = [];
       this[":@"] = /* @__PURE__ */ Object.create(null);
     }
-    add(key2, val) {
+    add(key2, val2) {
       if (key2 === "__proto__") key2 = "#__proto__";
-      this.child.push({ [key2]: val });
+      this.child.push({ [key2]: val2 });
     }
     addChild(node, startIndex) {
       if (node.tagname === "__proto__") node.tagname = "#__proto__";
@@ -18775,7 +18775,7 @@
     if (asciiOnly) return regexesAscii;
     return xmlVersion === "1.1" ? regexes11 : regexes10;
   };
-  var qName = (str, { xmlVersion = "1.0", asciiOnly = false } = {}) => getRegexes(xmlVersion, asciiOnly).qName.test(str);
+  var qName = (str2, { xmlVersion = "1.0", asciiOnly = false } = {}) => getRegexes(xmlVersion, asciiOnly).qName.test(str2);
 
   // node_modules/fast-xml-parser/src/xmlparser/DocTypeReader.js
   var DocTypeReader = class {
@@ -18810,15 +18810,15 @@
           if (xmlData[i2] === "<" && !comment) {
             if (hasBody && hasSeq(xmlData, "!ENTITY", i2)) {
               i2 += 7;
-              let entityName, val;
-              [entityName, val, i2] = this.readEntityExp(xmlData, i2 + 1, this.suppressValidationErr);
-              if (val.indexOf("&") === -1) {
+              let entityName, val2;
+              [entityName, val2, i2] = this.readEntityExp(xmlData, i2 + 1, this.suppressValidationErr);
+              if (val2.indexOf("&") === -1) {
                 if (this.options.enabled !== false && this.options.maxEntityCount != null && entityCount >= this.options.maxEntityCount) {
                   throw new Error(
                     `Entity count (${entityCount + 1}) exceeds maximum allowed (${this.options.maxEntityCount})`
                   );
                 }
-                entities[entityName] = val;
+                entities[entityName] = val2;
                 entityCount++;
               }
             } else if (hasBody && hasSeq(xmlData, "!ELEMENT", i2)) {
@@ -19230,13 +19230,13 @@
   var CHAR_9 = 57;
   var CHAR_MINUS = 45;
   var MINUS_SET = /* @__PURE__ */ new Set([8722, 65293, 65123]);
-  function anynum(str) {
-    if (typeof str !== "string") return str;
-    const len = str.length;
-    if (len === 0) return str;
+  function anynum(str2) {
+    if (typeof str2 !== "string") return str2;
+    const len = str2.length;
+    if (len === 0) return str2;
     let firstHit = -1;
     for (let i2 = 0; i2 < len; i2++) {
-      const cc = str.charCodeAt(i2);
+      const cc = str2.charCodeAt(i2);
       if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) continue;
       if (cc < TABLE_OFFSET) {
         if (MINUS_SET.has(cc)) {
@@ -19247,7 +19247,7 @@
       }
       if (cc >= 55296 && cc <= 56319) {
         if (i2 + 1 < len) {
-          const low = str.charCodeAt(i2 + 1);
+          const low = str2.charCodeAt(i2 + 1);
           if (low >= 56320 && low <= 57343) {
             const cp = 65536 + (cc - 55296 << 10) + (low - 56320);
             if (HIGH_MAP.has(cp)) {
@@ -19263,22 +19263,22 @@
         break;
       }
     }
-    if (firstHit === -1) return str;
+    if (firstHit === -1) return str2;
     const chars = [];
-    if (firstHit > 0) chars.push(str.slice(0, firstHit));
+    if (firstHit > 0) chars.push(str2.slice(0, firstHit));
     for (let i2 = firstHit; i2 < len; i2++) {
-      const cc = str.charCodeAt(i2);
+      const cc = str2.charCodeAt(i2);
       if (cc >= CHAR_0 && cc <= CHAR_9 || cc === CHAR_MINUS) {
-        chars.push(str[i2]);
+        chars.push(str2[i2]);
         continue;
       }
       if (cc < TABLE_OFFSET) {
-        chars.push(MINUS_SET.has(cc) ? "-" : str[i2]);
+        chars.push(MINUS_SET.has(cc) ? "-" : str2[i2]);
         continue;
       }
       if (cc >= 55296 && cc <= 56319) {
         if (i2 + 1 < len) {
-          const low = str.charCodeAt(i2 + 1);
+          const low = str2.charCodeAt(i2 + 1);
           if (low >= 56320 && low <= 57343) {
             const cp = 65536 + (cc - 55296 << 10) + (low - 56320);
             const d2 = HIGH_MAP.get(cp);
@@ -19289,7 +19289,7 @@
             }
           }
         }
-        chars.push(str[i2]);
+        chars.push(str2[i2]);
         continue;
       }
       if (MINUS_SET.has(cc)) {
@@ -19297,7 +19297,7 @@
         continue;
       }
       const d = TABLE2[cc - TABLE_OFFSET];
-      chars.push(d !== NOT_DIGIT ? String.fromCharCode(d + 48) : str[i2]);
+      chars.push(d !== NOT_DIGIT ? String.fromCharCode(d + 48) : str2[i2]);
     }
     return chars.join("");
   }
@@ -19320,12 +19320,12 @@
     // "null", "infinity" (Infinity type), "string" ("Infinity" (the string literal))
     unicode: false
   };
-  function toNumber(str, options = {}) {
+  function toNumber(str2, options = {}) {
     options = Object.assign({}, consider, options);
-    if (!str || typeof str !== "string") return str;
-    let trimmedStr = str.trim();
-    if (trimmedStr.length === 0) return str;
-    else if (options.skipLike !== void 0 && options.skipLike.test(trimmedStr)) return str;
+    if (!str2 || typeof str2 !== "string") return str2;
+    let trimmedStr = str2.trim();
+    if (trimmedStr.length === 0) return str2;
+    else if (options.skipLike !== void 0 && options.skipLike.test(trimmedStr)) return str2;
     else if (trimmedStr === "0") return 0;
     if (options.unicode) {
       trimmedStr = anynum_default(trimmedStr);
@@ -19338,9 +19338,9 @@
     } else if (options.octal && octRegex.test(trimmedStr)) {
       return parse_int(trimmedStr, 8);
     } else if (!isFinite(trimmedStr)) {
-      return handleInfinity(str, Number(trimmedStr), options);
+      return handleInfinity(str2, Number(trimmedStr), options);
     } else if (trimmedStr.includes("e") || trimmedStr.includes("E")) {
-      return resolveEnotation(str, trimmedStr, options);
+      return resolveEnotation(str2, trimmedStr, options);
     } else {
       const match = numRegex.exec(trimmedStr);
       if (match) {
@@ -19349,38 +19349,38 @@
         let numTrimmedByZeros = trimZeros(match[3]);
         const decimalAdjacentToLeadingZeros = sign ? (
           // 0., -00., 000.
-          str[leadingZeros.length + 1] === "."
-        ) : str[leadingZeros.length] === ".";
+          str2[leadingZeros.length + 1] === "."
+        ) : str2[leadingZeros.length] === ".";
         if (!options.leadingZeros && (leadingZeros.length > 1 || leadingZeros.length === 1 && !decimalAdjacentToLeadingZeros)) {
-          return str;
+          return str2;
         } else {
-          const num = Number(trimmedStr);
-          const parsedStr = String(num);
-          if (num === 0) return num;
+          const num2 = Number(trimmedStr);
+          const parsedStr = String(num2);
+          if (num2 === 0) return num2;
           if (parsedStr.search(/[eE]/) !== -1) {
-            if (options.eNotation) return num;
-            else return str;
+            if (options.eNotation) return num2;
+            else return str2;
           } else if (trimmedStr.indexOf(".") !== -1) {
-            if (parsedStr === "0") return num;
-            else if (parsedStr === numTrimmedByZeros) return num;
-            else if (parsedStr === `${sign}${numTrimmedByZeros}`) return num;
-            else return str;
+            if (parsedStr === "0") return num2;
+            else if (parsedStr === numTrimmedByZeros) return num2;
+            else if (parsedStr === `${sign}${numTrimmedByZeros}`) return num2;
+            else return str2;
           }
           let n = leadingZeros ? numTrimmedByZeros : trimmedStr;
           if (leadingZeros) {
-            return n === parsedStr || sign + n === parsedStr ? num : str;
+            return n === parsedStr || sign + n === parsedStr ? num2 : str2;
           } else {
-            return n === parsedStr || n === sign + parsedStr ? num : str;
+            return n === parsedStr || n === sign + parsedStr ? num2 : str2;
           }
         }
       } else {
-        return str;
+        return str2;
       }
     }
   }
   var eNotationRegx = /^([-+])?(0*)(\d*(\.\d*)?[eE][-\+]?\d+)$/;
-  function resolveEnotation(str, trimmedStr, options) {
-    if (!options.eNotation) return str;
+  function resolveEnotation(str2, trimmedStr, options) {
+    if (!options.eNotation) return str2;
     const notation = trimmedStr.match(eNotationRegx);
     if (notation) {
       let sign = notation[1] || "";
@@ -19388,21 +19388,21 @@
       const leadingZeros = notation[2];
       const eAdjacentToLeadingZeros = sign ? (
         // 0E.
-        str[leadingZeros.length + 1] === eChar
-      ) : str[leadingZeros.length] === eChar;
-      if (leadingZeros.length > 1 && eAdjacentToLeadingZeros) return str;
+        str2[leadingZeros.length + 1] === eChar
+      ) : str2[leadingZeros.length] === eChar;
+      if (leadingZeros.length > 1 && eAdjacentToLeadingZeros) return str2;
       else if (leadingZeros.length === 1 && (notation[3].startsWith(`.${eChar}`) || notation[3][0] === eChar)) {
         return Number(trimmedStr);
       } else if (leadingZeros.length > 0) {
         if (options.leadingZeros && !eAdjacentToLeadingZeros) {
           trimmedStr = (notation[1] || "") + notation[3];
           return Number(trimmedStr);
-        } else return str;
+        } else return str2;
       } else {
         return Number(trimmedStr);
       }
     } else {
-      return str;
+      return str2;
     }
   }
   function trimZeros(numStr) {
@@ -19418,26 +19418,26 @@
     return numStr;
   }
   function parse_int(numStr, base) {
-    const str = numStr.trim();
-    if (base === 2 || base === 8) numStr = str.substring(2);
+    const str2 = numStr.trim();
+    if (base === 2 || base === 8) numStr = str2.substring(2);
     if (parseInt) return parseInt(numStr, base);
     else if (Number.parseInt) return Number.parseInt(numStr, base);
     else if (window && window.parseInt) return window.parseInt(numStr, base);
     else throw new Error("parseInt, Number.parseInt, window.parseInt are not supported");
   }
-  function handleInfinity(str, num, options) {
-    const isPositive = num === Infinity;
+  function handleInfinity(str2, num2, options) {
+    const isPositive = num2 === Infinity;
     switch (options.infinity.toLowerCase()) {
       case "null":
         return null;
       case "infinity":
-        return num;
+        return num2;
       // Return Infinity or -Infinity
       case "string":
         return isPositive ? "Infinity" : "-Infinity";
       case "original":
       default:
-        return str;
+        return str2;
     }
   }
 
@@ -21137,28 +21137,28 @@
       }
     }
   };
-  function parseTextData(val, tagName, jPath, dontTrim, hasAttributes, isLeafNode, escapeEntities) {
+  function parseTextData(val2, tagName, jPath, dontTrim, hasAttributes, isLeafNode, escapeEntities) {
     const options = this.options;
-    if (val !== void 0) {
+    if (val2 !== void 0) {
       if (options.trimValues && !dontTrim) {
-        val = val.trim();
+        val2 = val2.trim();
       }
-      if (val.length > 0) {
-        if (!escapeEntities) val = this.replaceEntitiesValue(val, tagName, jPath);
+      if (val2.length > 0) {
+        if (!escapeEntities) val2 = this.replaceEntitiesValue(val2, tagName, jPath);
         const jPathOrMatcher = options.jPath ? jPath.toString() : jPath;
-        const newval = options.tagValueProcessor(tagName, val, jPathOrMatcher, hasAttributes, isLeafNode);
+        const newval = options.tagValueProcessor(tagName, val2, jPathOrMatcher, hasAttributes, isLeafNode);
         if (newval === null || newval === void 0) {
-          return val;
-        } else if (typeof newval !== typeof val || newval !== val) {
+          return val2;
+        } else if (typeof newval !== typeof val2 || newval !== val2) {
           return newval;
         } else if (options.trimValues) {
-          return parseValue(val, options.parseTagValue, options.numberParseOptions);
+          return parseValue(val2, options.parseTagValue, options.numberParseOptions);
         } else {
-          const trimmedVal = val.trim();
-          if (trimmedVal === val) {
-            return parseValue(val, options.parseTagValue, options.numberParseOptions);
+          const trimmedVal = val2.trim();
+          if (trimmedVal === val2) {
+            return parseValue(val2, options.parseTagValue, options.numberParseOptions);
           } else {
-            return val;
+            return val2;
           }
         }
       }
@@ -21191,11 +21191,11 @@
         const attrName = this.resolveNameSpace(matches[i2][1]);
         const oldVal = matches[i2][4];
         if (attrName.length && oldVal !== void 0) {
-          let val = oldVal;
-          if (options.trimValues) val = val.trim();
-          val = this.replaceEntitiesValue(val, tagName, this.readonlyMatcher);
-          processedVals[i2] = val;
-          rawAttrsForMatcher[attrName] = val;
+          let val2 = oldVal;
+          if (options.trimValues) val2 = val2.trim();
+          val2 = this.replaceEntitiesValue(val2, tagName, this.readonlyMatcher);
+          processedVals[i2] = val2;
+          rawAttrsForMatcher[attrName] = val2;
           hasRawAttrs = true;
         }
       }
@@ -21326,12 +21326,12 @@
           const closeIndex = findClosingIndex(xmlData, "]]>", i2, "CDATA is not closed.") - 2;
           const tagExp = xmlData.substring(i2 + 9, closeIndex);
           textData = this.saveTextToParentTag(textData, currentNode, this.readonlyMatcher);
-          let val = this.parseTextData(tagExp, currentNode.tagname, this.readonlyMatcher, true, false, true, true);
-          if (val == void 0) val = "";
+          let val2 = this.parseTextData(tagExp, currentNode.tagname, this.readonlyMatcher, true, false, true, true);
+          if (val2 == void 0) val2 = "";
           if (options.cdataPropName) {
             currentNode.add(options.cdataPropName, [{ [options.textNodeName]: tagExp }]);
           } else {
-            currentNode.add(options.textNodeName, val);
+            currentNode.add(options.textNodeName, val2);
           }
           i2 = closeIndex + 2;
         } else {
@@ -21470,25 +21470,25 @@
       currentNode.addChild(childNode, startIndex);
     }
   }
-  function replaceEntitiesValue(val, tagName, jPath) {
+  function replaceEntitiesValue(val2, tagName, jPath) {
     const entityConfig = this.options.processEntities;
     if (!entityConfig || !entityConfig.enabled) {
-      return val;
+      return val2;
     }
     if (entityConfig.allowedTags) {
       const jPathOrMatcher = this.options.jPath ? jPath.toString() : jPath;
       const allowed = Array.isArray(entityConfig.allowedTags) ? entityConfig.allowedTags.includes(tagName) : entityConfig.allowedTags(tagName, jPathOrMatcher);
       if (!allowed) {
-        return val;
+        return val2;
       }
     }
     if (entityConfig.tagFilter) {
       const jPathOrMatcher = this.options.jPath ? jPath.toString() : jPath;
       if (!entityConfig.tagFilter(tagName, jPathOrMatcher)) {
-        return val;
+        return val2;
       }
     }
-    return this.entityDecoder.decode(val);
+    return this.entityDecoder.decode(val2);
   }
   function saveTextToParentTag(textData, parentNode, matcher, isLeafNode) {
     if (textData) {
@@ -21540,12 +21540,12 @@
       }
     }
   }
-  function findClosingIndex(xmlData, str, i2, errMsg) {
-    const closingIndex = xmlData.indexOf(str, i2);
+  function findClosingIndex(xmlData, str2, i2, errMsg) {
+    const closingIndex = xmlData.indexOf(str2, i2);
     if (closingIndex === -1) {
       throw new Error(errMsg);
     } else {
-      return closingIndex + str.length - 1;
+      return closingIndex + str2.length - 1;
     }
   }
   function findClosingChar(xmlData, char, i2, errMsg) {
@@ -21623,15 +21623,15 @@
       }
     }
   }
-  function parseValue(val, shouldParse, options) {
-    if (shouldParse && typeof val === "string") {
-      const newval = val.trim();
+  function parseValue(val2, shouldParse, options) {
+    if (shouldParse && typeof val2 === "string") {
+      const newval = val2.trim();
       if (newval === "true") return true;
       else if (newval === "false") return false;
-      else return toNumber(val, options);
+      else return toNumber(val2, options);
     } else {
-      if (isExist(val)) {
-        return val;
+      if (isExist(val2)) {
+        return val2;
       } else {
         return "";
       }
@@ -21696,33 +21696,33 @@
       } else if (property === void 0) {
         continue;
       } else if (tagObj[property]) {
-        let val = compress(tagObj[property], options, matcher, readonlyMatcher);
-        const isLeaf = isLeafTag(val, options);
-        if (Object.keys(val).length === 0 && options.alwaysCreateTextNode) {
-          val[options.textNodeName] = "";
+        let val2 = compress(tagObj[property], options, matcher, readonlyMatcher);
+        const isLeaf = isLeafTag(val2, options);
+        if (Object.keys(val2).length === 0 && options.alwaysCreateTextNode) {
+          val2[options.textNodeName] = "";
         }
         if (tagObj[":@"]) {
-          assignAttributes(val, tagObj[":@"], readonlyMatcher, options);
-        } else if (Object.keys(val).length === 1 && val[options.textNodeName] !== void 0 && !options.alwaysCreateTextNode) {
-          val = val[options.textNodeName];
-        } else if (Object.keys(val).length === 0) {
-          if (options.alwaysCreateTextNode) val[options.textNodeName] = "";
-          else val = "";
+          assignAttributes(val2, tagObj[":@"], readonlyMatcher, options);
+        } else if (Object.keys(val2).length === 1 && val2[options.textNodeName] !== void 0 && !options.alwaysCreateTextNode) {
+          val2 = val2[options.textNodeName];
+        } else if (Object.keys(val2).length === 0) {
+          if (options.alwaysCreateTextNode) val2[options.textNodeName] = "";
+          else val2 = "";
         }
-        if (tagObj[METADATA_SYMBOL2] !== void 0 && typeof val === "object" && val !== null) {
-          val[METADATA_SYMBOL2] = tagObj[METADATA_SYMBOL2];
+        if (tagObj[METADATA_SYMBOL2] !== void 0 && typeof val2 === "object" && val2 !== null) {
+          val2[METADATA_SYMBOL2] = tagObj[METADATA_SYMBOL2];
         }
         if (compressedObj[property] !== void 0 && Object.prototype.hasOwnProperty.call(compressedObj, property)) {
           if (!Array.isArray(compressedObj[property])) {
             compressedObj[property] = [compressedObj[property]];
           }
-          compressedObj[property].push(val);
+          compressedObj[property].push(val2);
         } else {
           const jPathOrMatcher = options.jPath ? readonlyMatcher.toString() : readonlyMatcher;
           if (options.isArray(property, jPathOrMatcher, isLeaf)) {
-            compressedObj[property] = [val];
+            compressedObj[property] = [val2];
           } else {
-            compressedObj[property] = val;
+            compressedObj[property] = val2;
           }
         }
         if (property !== void 0 && property !== options.textNodeName) {
@@ -22034,8 +22034,8 @@
     throw new Error("Unsupported hash algorithm");
   }
   function getCSPName(buffer) {
-    const str = buffer.toString("utf16le");
-    return str.slice(0, str.length - 1);
+    const str2 = buffer.toString("utf16le");
+    return str2.slice(0, str2.length - 1);
   }
   function getKeySize(keySize, algorithm, cspName) {
     if (keySize !== 0) {
@@ -22160,8 +22160,8 @@
 
   // node_modules/mdb-reader/lib/browser/codec-handler/create.js
   function createCodecHandler(databaseDefinitionPage, password) {
-    const format2 = getJetFormat(databaseDefinitionPage);
-    switch (format2.codecType) {
+    const format3 = getJetFormat(databaseDefinitionPage);
+    switch (format3.codecType) {
       case CodecType.JET:
         return createJetCodecHandler(databaseDefinitionPage);
       case CodecType.OFFICE:
@@ -22216,8 +22216,8 @@
   }
 
   // node_modules/mdb-reader/lib/browser/unicodeCompression.js
-  function uncompressText(buffer, format2) {
-    if (format2.textEncoding === "unknown") {
+  function uncompressText(buffer, format3) {
+    if (format3.textEncoding === "unknown") {
       return decodeWindows1252(buffer);
     }
     if (buffer.length <= 2 || (buffer.readUInt8(0) & 255) !== 255 || (buffer.readUInt8(1) & 255) !== 254) {
@@ -22351,8 +22351,8 @@
   };
   var ENCRYPTION_START = 24;
   var ENCRYPTION_KEY = [199, 218, 57, 107];
-  function decryptHeader(buffer, format2) {
-    const decryptedBuffer = decryptRC4(Buffer.from(ENCRYPTION_KEY), buffer.slice(ENCRYPTION_START, ENCRYPTION_START + format2.databaseDefinitionPage.encryptedSize));
+  function decryptHeader(buffer, format3) {
+    const decryptedBuffer = decryptRC4(Buffer.from(ENCRYPTION_KEY), buffer.slice(ENCRYPTION_START, ENCRYPTION_START + format3.databaseDefinitionPage.encryptedSize));
     decryptedBuffer.copy(buffer, ENCRYPTION_START);
   }
 
@@ -23963,14 +23963,14 @@
   }
   var fltn = function(d, p, t, o) {
     for (var k in d) {
-      var val = d[k], n = p + k, op = o;
-      if (Array.isArray(val))
-        op = mrg(o, val[1]), val = val[0];
-      if (ArrayBuffer.isView(val))
-        t[n] = [val, op];
+      var val2 = d[k], n = p + k, op = o;
+      if (Array.isArray(val2))
+        op = mrg(o, val2[1]), val2 = val2[0];
+      if (ArrayBuffer.isView(val2))
+        t[n] = [val2, op];
       else {
         t[n += "/"] = [new u8(0), op];
-        fltn(val, n, t, o);
+        fltn(val2, n, t, o);
       }
     }
   };
@@ -23982,17 +23982,17 @@
     tds = 1;
   } catch (e) {
   }
-  function strToU8(str, latin1) {
+  function strToU8(str2, latin1) {
     if (latin1) {
-      var ar_1 = new u8(str.length);
-      for (var i2 = 0; i2 < str.length; ++i2)
-        ar_1[i2] = str.charCodeAt(i2);
+      var ar_1 = new u8(str2.length);
+      for (var i2 = 0; i2 < str2.length; ++i2)
+        ar_1[i2] = str2.charCodeAt(i2);
       return ar_1;
     }
     if (te)
-      return te.encode(str);
-    var l = str.length;
-    var ar = new u8(str.length + (str.length >> 1));
+      return te.encode(str2);
+    var l = str2.length;
+    var ar = new u8(str2.length + (str2.length >> 1));
     var ai = 0;
     var w = function(v) {
       ar[ai++] = v;
@@ -24003,13 +24003,13 @@
         n.set(ar);
         ar = n;
       }
-      var c = str.charCodeAt(i2);
+      var c = str2.charCodeAt(i2);
       if (c < 128 || latin1)
         w(c);
       else if (c < 2048)
         w(192 | c >> 6), w(128 | c & 63);
       else if (c > 55295 && c < 57344)
-        c = 65536 + (c & 1023 << 10) | str.charCodeAt(++i2) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
+        c = 65536 + (c & 1023 << 10) | str2.charCodeAt(++i2) & 1023, w(240 | c >> 18), w(128 | c >> 12 & 63), w(128 | c >> 6 & 63), w(128 | c & 63);
       else
         w(224 | c >> 12), w(128 | c >> 6 & 63), w(128 | c & 63);
     }
@@ -24387,8 +24387,8 @@
     }
   }
   var hasNul = (v) => typeof v === "string" && v.indexOf("\0") !== -1;
-  function utf8Hex(str) {
-    return toHex(new TextEncoder().encode(str));
+  function utf8Hex(str2) {
+    return toHex(new TextEncoder().encode(str2));
   }
   function sqlLiteral(v) {
     if (v === null || v === void 0) return "NULL";
@@ -24499,13 +24499,15 @@
       if (!fksByTable.has(r.from.table)) fksByTable.set(r.from.table, []);
       fksByTable.get(r.from.table).push(r);
     }
+    const colType = (c) => opts.console && (c.type === "currency" || c.type === "numeric") ? "NUMERIC" : sqlType(c.type);
+    const collate = (c) => opts.console && (c.type === "text" || c.type === "memo") ? " COLLATE NOCASE" : "";
     const tables = sources.map((s) => {
       const pk = pkByTable.get(s.name);
       const sqlName = sqlNameByTable.get(s.name);
       const lines = s.cols.map((c) => {
-        let def = `  ${quoteId(c.name)} ${sqlType(c.type)}`;
+        let def = `  ${quoteId(c.name)} ${colType(c)}${collate(c)}`;
         if (c.name === pk) def += " PRIMARY KEY";
-        else {
+        else if (!opts.console) {
           if (c.nullable === false) def += " NOT NULL";
           if (uniqueTargets.has(tcolKey(s.name, c.name))) def += " UNIQUE";
         }
@@ -24602,10 +24604,14 @@ ${lines.join(",\n")}
     }
   };
   var isWasmOom = (e) => /out of bounds|memory access|allocation failed|abort|RuntimeError/i.test(String(e && e.message || e));
-  async function buildSqliteFile(SQL, sources, relationships2, opts = {}) {
+  async function loadSqlite(SQL, sources, relationships2, opts = {}) {
     const { tables, skippedFks, sqlNameByTable, renamed, demotedPks } = await buildSchema(sources, relationships2, opts);
     const ordered = orderTables(sources, relationships2);
     const ddlByName = new Map(tables.map((t) => [t.name, t.ddl]));
+    const value = opts.console ? (v, type) => {
+      const x2 = toSqlValue(v, type);
+      return type === "boolean" && x2 === 1 ? -1 : x2;
+    } : toSqlValue;
     const db = new SQL.Database();
     const report = [];
     try {
@@ -24626,7 +24632,7 @@ ${lines.join(",\n")}
             if (opts.shouldCancel && opts.shouldCancel()) throw new Error("cancelled");
             const rows = s.getRows(off, Math.min(PAGE3, s.rowCount - off));
             for (const r of rows) {
-              const vals = s.cols.map((c) => toSqlValue(r[c.name], c.type));
+              const vals = s.cols.map((c) => value(r[c.name], c.type));
               try {
                 if (vals.some(hasNul)) db.run(`INSERT INTO ${target} (${colList}) VALUES (${vals.map(sqlLiteral).join(", ")})`);
                 else stmt.run(vals);
@@ -24657,9 +24663,22 @@ ${lines.join(",\n")}
         report.push({ table: s.name, rows: wrote, pkDropped });
       }
       db.run("COMMIT;");
+      return { db, report, skippedFks, tables, renamed, demotedPks, sqlNameByTable };
+    } catch (e) {
+      try {
+        db.close();
+      } catch {
+      }
+      if (String(e && e.message) !== "cancelled" && isWasmOom(e)) throw new SqliteMemoryError(e);
+      throw e;
+    }
+  }
+  async function buildSqliteFile(SQL, sources, relationships2, opts = {}) {
+    const { db, report, skippedFks, tables, renamed, demotedPks } = await loadSqlite(SQL, sources, relationships2, opts);
+    try {
       return { bytes: db.export(), report, skippedFks, tables, renamed, demotedPks };
     } catch (e) {
-      if (String(e && e.message) !== "cancelled" && isWasmOom(e)) throw new SqliteMemoryError(e);
+      if (isWasmOom(e)) throw new SqliteMemoryError(e);
       throw e;
     } finally {
       try {
@@ -24735,12 +24754,1459 @@ ${lines.join(",\n")}
     };
   }
 
+  // src/accessql.mjs
+  init_buffer_shim();
+  var A_TYPE = 1;
+  var A_PARAM = 2;
+  var A_FLAG = 3;
+  var A_REMOTE = 4;
+  var A_TABLE = 5;
+  var A_COLUMN = 6;
+  var A_JOIN = 7;
+  var A_WHERE = 8;
+  var A_GROUP = 9;
+  var A_HAVING = 10;
+  var A_ORDER = 11;
+  var QUERY_TYPES = {
+    1: "Select",
+    2: "Make-table",
+    3: "Append",
+    4: "Update",
+    5: "Delete",
+    6: "Crosstab",
+    7: "Data definition",
+    8: "Pass-through",
+    9: "Union"
+  };
+  var F_STAR = 1;
+  var F_DISTINCT = 2;
+  var F_OWNERACCESS = 4;
+  var F_DISTINCTROW = 8;
+  var F_TOP = 16;
+  var F_PERCENT = 32;
+  var JOIN_TYPES = { 1: "INNER", 2: "LEFT", 3: "RIGHT" };
+  var PARAM_TYPES = {
+    0: "Value",
+    1: "Bit",
+    2: "Byte",
+    3: "Short",
+    4: "Long",
+    5: "Currency",
+    6: "IEEESingle",
+    7: "IEEEDouble",
+    8: "DateTime",
+    9: "Binary",
+    10: "Text",
+    11: "LongBinary",
+    12: "LongText",
+    15: "Guid",
+    16: "Decimal",
+    19: "BigInt",
+    20: "DateTime"
+  };
+  var SQLITE_KEYWORDS = new Set("abort action add after all alter always analyze and as asc attach autoincrement before begin between by cascade case cast check collate column commit conflict constraint create cross current current_date current_time current_timestamp database default deferrable deferred delete desc detach distinct do drop each else end escape except exclude exclusive exists explain fail filter first following for foreign from full generated glob group groups having if ignore immediate in index indexed initially inner insert instead intersect into is isnull join key last left like limit match materialized natural no not nothing notnull null nulls of offset on or order others outer over partition plan pragma preceding primary query raise range recursive references regexp reindex release rename replace restrict returning right rollback row rows savepoint select set table temp temporary then ties to transaction trigger unbounded union unique update using vacuum values view virtual when where window with without".split(" "));
+  var RESERVED = /* @__PURE__ */ new Set([...SQLITE_KEYWORDS, ..."any count date day distinctrow level month name number percent pivot text time top transform user value year".split(" ")]);
+  var PLAIN_ID = /^[A-Za-z_][A-Za-z0-9_]*$/;
+  var bracket = (n) => PLAIN_ID.test(n) && !RESERVED.has(String(n).toLowerCase()) ? String(n) : `[${n}]`;
+  function paramRef(name) {
+    const s = String(name);
+    return s.includes("!") ? s.split("!").map((p) => `[${p}]`).join("!") : `[${s}]`;
+  }
+  var byAttr = (rows, a) => rows.filter((r) => r.Attribute === a);
+  var flagOf = (rows) => {
+    const f = rows.find((r) => r.Attribute === A_FLAG);
+    return f ? Number(f.Flag) || 0 : 0;
+  };
+  function tableExpr(r) {
+    let s = bracket(r.Name1);
+    if (r.Name2) s += ` AS ${bracket(r.Name2)}`;
+    if (r.Expression) s += ` IN '${r.Expression}'`;
+    return s;
+  }
+  function buildFrom(tableRows, joinRows) {
+    const groups = tableRows.map((r) => ({ kind: "t", key: String(r.Name2 || r.Name1), sql: tableExpr(r) }));
+    const keys = (n) => n.kind === "t" ? [n.key.toLowerCase()] : [...keys(n.left), ...keys(n.right)];
+    const has = (n, k) => keys(n).includes(String(k).toLowerCase());
+    const findJoin = (n, a, b) => {
+      if (n.kind !== "j") return null;
+      const la = has(n.left, a), lb = has(n.left, b), ra = has(n.right, a), rb = has(n.right, b);
+      if (la && rb || lb && ra) return n;
+      if (la && lb) return findJoin(n.left, a, b);
+      if (ra && rb) return findJoin(n.right, a, b);
+      return null;
+    };
+    for (const j of joinRows) {
+      const li = groups.findIndex((g) => has(g, j.Name1));
+      const ri = groups.findIndex((g) => has(g, j.Name2));
+      if (li < 0 || ri < 0) throw new Error(`a join refers to a table that is not in the query (${j.Name1} / ${j.Name2})`);
+      if (li === ri) {
+        const node = findJoin(groups[li], j.Name1, j.Name2);
+        if (!node) throw new Error(`could not place the join between ${j.Name1} and ${j.Name2}`);
+        node.conds.push(j.Expression);
+        continue;
+      }
+      groups[li] = { kind: "j", type: JOIN_TYPES[j.Flag] || "INNER", left: groups[li], right: groups[ri], conds: [j.Expression] };
+      groups.splice(ri, 1);
+    }
+    const render = (n) => {
+      if (n.kind === "t") return n.sql;
+      const side = (c) => c.kind === "j" ? `(${render(c)})` : render(c);
+      const on = n.conds.length === 1 ? n.conds[0] : n.conds.map((c) => `(${c})`).join(" AND ");
+      return `${side(n.left)} ${n.type} JOIN ${side(n.right)} ON ${on}`;
+    };
+    return groups.map(render).join(", ");
+  }
+  var colExpr = (r) => r.Name1 ? `${r.Expression} AS ${bracket(r.Name1)}` : r.Expression;
+  var orderExpr = (r) => r.Expression + (/^d$/i.test(String(r.Name1 || "")) ? " DESC" : "");
+  function paramsClause(rows) {
+    const ps = byAttr(rows, A_PARAM);
+    if (!ps.length) return "";
+    return "PARAMETERS " + ps.map((p) => `${paramRef(p.Name1)} ${PARAM_TYPES[p.Flag] || "Value"}`).join(", ") + ";\n";
+  }
+  function tail(rows, { groupFilter } = {}) {
+    const out = [];
+    const where = byAttr(rows, A_WHERE)[0];
+    if (where && where.Expression) out.push("WHERE " + where.Expression);
+    const groups = byAttr(rows, A_GROUP).filter(groupFilter || (() => true));
+    if (groups.length) out.push("GROUP BY " + groups.map((g) => g.Expression).join(", "));
+    const having = byAttr(rows, A_HAVING)[0];
+    if (having && having.Expression) out.push("HAVING " + having.Expression);
+    return out;
+  }
+  function selectHead(flags, rows) {
+    let s = "SELECT";
+    if (flags & F_DISTINCT) s += " DISTINCT";
+    if (flags & F_DISTINCTROW) s += " DISTINCTROW";
+    if (flags & F_TOP) {
+      const f = rows.find((r) => r.Attribute === A_FLAG);
+      s += ` TOP ${f && f.Name1 ? f.Name1 : ""}` + (flags & F_PERCENT ? " PERCENT" : "");
+    }
+    return s;
+  }
+  function buildSelect(rows) {
+    const flags = flagOf(rows);
+    const cols = byAttr(rows, A_COLUMN).map(colExpr);
+    if (flags & F_STAR) cols.push("*");
+    if (!cols.length) throw new Error("the query has no output columns");
+    const lines = [`${selectHead(flags, rows)} ${cols.join(", ")}`];
+    const tables = byAttr(rows, A_TABLE);
+    if (tables.length) lines.push("FROM " + buildFrom(tables, byAttr(rows, A_JOIN)));
+    lines.push(...tail(rows));
+    const order = byAttr(rows, A_ORDER);
+    if (order.length) lines.push("ORDER BY " + order.map(orderExpr).join(", "));
+    if (flags & F_OWNERACCESS) lines.push("WITH OWNERACCESS OPTION");
+    return paramsClause(rows) + lines.join("\n") + ";";
+  }
+  function buildUnion(rows) {
+    const flags = flagOf(rows);
+    const parts = byAttr(rows, A_TABLE).filter((r) => r.Expression).sort((a, b) => String(a.Name2 || "").localeCompare(String(b.Name2 || ""))).map((r) => String(r.Expression).replace(/[\s;]+$/, ""));
+    if (parts.length < 2) throw new Error("the union has fewer than two parts");
+    let sql = parts.join(flags & F_DISTINCT ? "\nUNION " : "\nUNION ALL ");
+    const order = byAttr(rows, A_ORDER);
+    if (order.length) sql += "\nORDER BY " + order.map(orderExpr).join(", ");
+    return paramsClause(rows) + sql + ";";
+  }
+  function buildCrosstab(rows) {
+    const flags = flagOf(rows);
+    const cols = byAttr(rows, A_COLUMN);
+    const value = cols.find((c) => Number(c.Flag) === 0);
+    const pivot = cols.find((c) => Number(c.Flag) === 1);
+    const heads = cols.filter((c) => Number(c.Flag) === 2);
+    if (!value || !pivot) throw new Error("the crosstab is missing its value or its pivot column");
+    const lines = [`TRANSFORM ${colExpr(value)}`, `${selectHead(flags, rows)} ${heads.map(colExpr).join(", ")}`];
+    const tables = byAttr(rows, A_TABLE);
+    if (tables.length) lines.push("FROM " + buildFrom(tables, byAttr(rows, A_JOIN)));
+    lines.push(...tail(rows, { groupFilter: (g) => Number(g.Flag) !== 1 }));
+    const order = byAttr(rows, A_ORDER);
+    if (order.length) lines.push("ORDER BY " + order.map(orderExpr).join(", "));
+    lines.push(`PIVOT ${pivot.Expression}`);
+    return paramsClause(rows) + lines.join("\n") + ";";
+  }
+  function describeQuery(name, rows) {
+    const typeRow = rows.find((r) => r.Attribute === A_TYPE);
+    const type = typeRow ? Number(typeRow.Flag) || 1 : 1;
+    const out = {
+      name,
+      type,
+      typeName: QUERY_TYPES[type] || "Unknown",
+      accessSql: null,
+      params: byAttr(rows, A_PARAM).map((p) => ({ name: String(p.Name1), type: PARAM_TYPES[p.Flag] || "Value" })),
+      runnable: false,
+      note: ""
+    };
+    try {
+      if (type === 1) out.accessSql = buildSelect(rows);
+      else if (type === 9) out.accessSql = buildUnion(rows);
+      else if (type === 6) out.accessSql = buildCrosstab(rows);
+      else if ((type === 7 || type === 8) && typeRow && typeRow.Expression) out.accessSql = String(typeRow.Expression);
+    } catch (e) {
+      out.note = `AccessLens could not rebuild this query's SQL (${e.message}).`;
+      return out;
+    }
+    if (out.accessSql) out.accessSql = out.accessSql.replace(/\r\n?/g, "\n").replace(/[ \t]+\n/g, "\n");
+    if (type === 1 || type === 9) out.runnable = true;
+    else if (type === 6) out.note = "Crosstab queries cannot run in SQLite (it has no PIVOT). The Access SQL is shown for reference.";
+    else if (type === 7 || type === 8) out.note = out.accessSql ? `${out.typeName} queries are not run here. The SQL is shown for reference.` : `${out.typeName} query \u2014 its SQL is not stored in a form AccessLens can read.`;
+    else out.note = `${out.typeName} queries change data, so AccessLens lists them but does not rebuild or run them.`;
+    if (byAttr(rows, A_REMOTE).some((r) => r.Expression || r.Name1) || byAttr(rows, A_TABLE).some((r) => r.Expression && type !== 9)) {
+      out.runnable = false;
+      out.note = "This query reads tables from another database file, so it cannot run here.";
+    }
+    return out;
+  }
+  function readSavedQueries(reader2) {
+    let objects, rows;
+    try {
+      objects = reader2.getTable("MSysObjects").getData({ columns: ["Id", "Name", "Type"] });
+      rows = reader2.getTable("MSysQueries").getData({ columns: ["ObjectId", "Attribute", "Expression", "Flag", "Name1", "Name2"] });
+    } catch {
+      return [];
+    }
+    const byId = /* @__PURE__ */ new Map();
+    for (const r of rows) {
+      if (!byId.has(r.ObjectId)) byId.set(r.ObjectId, []);
+      byId.get(r.ObjectId).push(r);
+    }
+    return objects.filter((o) => o.Type === 5 && typeof o.Name === "string" && o.Name && !o.Name.startsWith("~")).map((o) => describeQuery(o.Name, byId.get(o.Id) || [])).sort((a, b) => a.name.localeCompare(b.name, void 0, { sensitivity: "base" }));
+  }
+  var UntranslatableError = class extends Error {
+    constructor(reason) {
+      super(reason);
+      this.name = "UntranslatableError";
+      this.untranslatable = true;
+    }
+  };
+  var ACCESS_FUNCTIONS = [
+    "nz",
+    "isnull",
+    "ccur",
+    "cdbl",
+    "csng",
+    "cint",
+    "clng",
+    "cbyte",
+    "cstr",
+    "cdate",
+    "cbool",
+    "val",
+    "int",
+    "fix",
+    "sgn",
+    "round",
+    "len",
+    "left",
+    "right",
+    "mid",
+    "ucase",
+    "lcase",
+    "instr",
+    "space",
+    "string",
+    "year",
+    "month",
+    "day",
+    "hour",
+    "minute",
+    "second",
+    "weekday",
+    "date",
+    "now",
+    "time",
+    "dateserial",
+    "datevalue",
+    "timeserial",
+    "datepart",
+    "dateadd",
+    "datediff",
+    "monthname",
+    "format",
+    "first",
+    "last"
+  ];
+  var FN_SET = new Set(ACCESS_FUNCTIONS);
+  function tokenize(src) {
+    const t = [];
+    let i2 = 0;
+    const n = src.length;
+    while (i2 < n) {
+      const c = src[i2];
+      if (/\s/.test(c)) {
+        let j = i2;
+        while (j < n && /\s/.test(src[j])) j++;
+        t.push({ k: "ws", v: src.slice(i2, j) });
+        i2 = j;
+        continue;
+      }
+      if (c === '"' || c === "'") {
+        let j = i2 + 1, s = "";
+        for (; ; ) {
+          if (j >= n) throw new UntranslatableError("a text value is missing its closing quote");
+          if (src[j] === c) {
+            if (src[j + 1] === c) {
+              s += c;
+              j += 2;
+              continue;
+            }
+            break;
+          }
+          s += src[j++];
+        }
+        t.push({ k: "str", v: s });
+        i2 = j + 1;
+        continue;
+      }
+      if (c === "[") {
+        const j = src.indexOf("]", i2 + 1);
+        if (j < 0) throw new UntranslatableError("a [name] is missing its closing bracket");
+        t.push({ k: "br", v: src.slice(i2 + 1, j) });
+        i2 = j + 1;
+        continue;
+      }
+      if (c === "#") {
+        const j = src.indexOf("#", i2 + 1);
+        if (j < 0) throw new UntranslatableError("a #date# is missing its closing #");
+        t.push({ k: "date", v: src.slice(i2 + 1, j) });
+        i2 = j + 1;
+        continue;
+      }
+      const num2 = /^(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?/.exec(src.slice(i2, i2 + 64));
+      if (num2) {
+        t.push({ k: "num", v: num2[0] });
+        i2 += num2[0].length;
+        continue;
+      }
+      const word = /^[\p{L}_][\p{L}\p{N}_]*/u.exec(src.slice(i2, i2 + 256));
+      if (word) {
+        t.push({ k: "word", v: word[0] });
+        i2 += word[0].length;
+        continue;
+      }
+      const op = /^(<>|<=|>=|\|\|)/.exec(src.slice(i2, i2 + 2));
+      if (op) {
+        t.push({ k: "op", v: op[0] });
+        i2 += 2;
+        continue;
+      }
+      t.push({ k: "op", v: c });
+      i2++;
+    }
+    return t;
+  }
+  var sqlStr = (s) => "'" + String(s).replace(/'/g, "''") + "'";
+  var pad = (x2, w = 2) => String(x2).padStart(w, "0");
+  function parseAccessDate(text) {
+    const s = String(text).trim();
+    let y, mo, d, rest;
+    let m = /^(\d{4})-(\d{1,2})-(\d{1,2})(.*)$/.exec(s);
+    if (m) {
+      y = +m[1];
+      mo = +m[2];
+      d = +m[3];
+      rest = m[4];
+    } else if (m = /^(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})(?!\d)(.*)$/.exec(s)) {
+      mo = +m[1];
+      d = +m[2];
+      y = +m[3];
+      rest = m[4];
+      if (m[3].length === 2) y += y < 30 ? 2e3 : 1900;
+    } else if (/^\d{1,2}:\d{2}/.test(s)) {
+      y = 1899;
+      mo = 12;
+      d = 30;
+      rest = " " + s;
+    } else return null;
+    let H = 0, M = 0, S = 0;
+    rest = rest.trim();
+    if (rest) {
+      const t = /^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i.exec(rest);
+      if (!t) return null;
+      H = +t[1];
+      M = +t[2];
+      S = t[3] ? +t[3] : 0;
+      if (t[4]) {
+        const pm = /pm/i.test(t[4]);
+        if (H === 12) H = pm ? 12 : 0;
+        else if (pm) H += 12;
+      }
+    }
+    const dt = new Date(Date.UTC(y, mo - 1, d, H, M, S));
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d || H > 23 || M > 59 || S > 59) return null;
+    return `${pad(y, 4)}-${pad(mo)}-${pad(d)} ${pad(H)}:${pad(M)}:${pad(S)}`;
+  }
+  function likePattern(p) {
+    let out = "", esc = false;
+    for (let i2 = 0; i2 < p.length; i2++) {
+      const c = p[i2];
+      if (c === "*") out += "%";
+      else if (c === "?") out += "_";
+      else if (c === "#") throw new UntranslatableError("a LIKE pattern uses # (any digit), which SQLite cannot express");
+      else if (c === "[") {
+        const j = p.indexOf("]", i2 + 1);
+        const inner = j < 0 ? "" : p.slice(i2 + 1, j);
+        if (inner.length === 1 && "*?#[".includes(inner)) {
+          out += inner;
+          i2 = j;
+        } else throw new UntranslatableError("a LIKE pattern uses a [character list], which SQLite cannot express");
+      } else if (c === "%" || c === "_" || c === "\\") {
+        out += "\\" + c;
+        esc = true;
+      } else out += c;
+    }
+    return { pattern: out, escape: esc };
+  }
+  function paramLiteral(value, type) {
+    const v = String(value ?? "").trim();
+    if (type === "DateTime") {
+      const d = parseAccessDate(v);
+      if (!d) throw new UntranslatableError(`"${v}" is not a date this query understands (use m/d/yyyy or yyyy-mm-dd)`);
+      return sqlStr(d);
+    }
+    if (/^(Bit|Byte|Short|Long|Currency|IEEESingle|IEEEDouble|Decimal|BigInt)$/.test(type)) {
+      if (type === "Bit") return /^(true|yes|-1|1)$/i.test(v) ? "-1" : "0";
+      if (!/^-?(\d+\.?\d*|\.\d+)$/.test(v)) throw new UntranslatableError(`"${v}" is not a number`);
+      return v;
+    }
+    return sqlStr(v);
+  }
+  var sig = (toks, from, step) => {
+    for (let j = from; j >= 0 && j < toks.length; j += step) if (toks[j].k !== "ws") return toks[j];
+    return null;
+  };
+  var isOp = (t, v) => t && t.k === "op" && t.v === v;
+  var isWord = (t, re) => t && t.k === "word" && re.test(t.v);
+  function splitTopLevel(seg) {
+    const items = [[]];
+    let d = 0;
+    for (const t of seg) {
+      if (isOp(t, "(")) d++;
+      else if (isOp(t, ")")) d--;
+      if (d === 0 && isOp(t, ",")) {
+        items.push([]);
+        continue;
+      }
+      items[items.length - 1].push(t);
+    }
+    return items;
+  }
+  function refKey(toks, j) {
+    const t = toks[j];
+    if (t.k !== "br" && t.k !== "word") return null;
+    if (isOp(sig(toks, j - 1, -1), ".") || isOp(sig(toks, j + 1, 1), ".") || isOp(sig(toks, j + 1, 1), "(")) return null;
+    return t.v.toLowerCase();
+  }
+  function rewriteSelectList(seg) {
+    let h = 0;
+    for (; ; ) {
+      while (h < seg.length && seg[h].k === "ws") h++;
+      if (isWord(seg[h], /^(distinct|distinctrow|all)$/i)) {
+        h++;
+        continue;
+      }
+      if (isWord(seg[h], /^top$/i)) {
+        h++;
+        while (h < seg.length && seg[h].k === "ws") h++;
+        if (seg[h] && seg[h].k === "num") h++;
+        let p = h;
+        while (p < seg.length && seg[p].k === "ws") p++;
+        if (isWord(seg[p], /^percent$/i)) h = p + 1;
+        continue;
+      }
+      break;
+    }
+    const head = seg.slice(0, h);
+    const items = splitTopLevel(seg.slice(h)).map((toks) => {
+      const sigIdx = toks.map((t, j) => t.k === "ws" ? -1 : j).filter((j) => j >= 0);
+      const last = sigIdx[sigIdx.length - 1], prev = sigIdx[sigIdx.length - 2];
+      if (last !== void 0 && prev !== void 0 && (toks[last].k === "br" || toks[last].k === "word") && isWord(toks[prev], /^as$/i)) {
+        return { toks, expr: toks.slice(0, prev), alias: toks[last].v.toLowerCase() };
+      }
+      return { toks, expr: null, alias: null };
+    });
+    const aliases = /* @__PURE__ */ new Map();
+    for (const it of items) {
+      if (!it.alias) continue;
+      const self2 = it.expr.some((_, j) => refKey(it.expr, j) === it.alias);
+      if (!self2) aliases.set(it.alias, it.expr);
+    }
+    if (!aliases.size) return seg;
+    const trimWs = (toks) => {
+      let a = 0, b = toks.length;
+      while (a < b && toks[a].k === "ws") a++;
+      while (b > a && toks[b - 1].k === "ws") b--;
+      return toks.slice(a, b);
+    };
+    const expand = (toks, stack) => {
+      const out2 = [];
+      toks.forEach((t, j) => {
+        const k = refKey(toks, j);
+        if (k && aliases.has(k) && !stack.includes(k)) {
+          out2.push({ k: "op", v: "(" }, ...expand(trimWs(aliases.get(k)), [...stack, k]), { k: "op", v: ")" });
+        } else out2.push(t);
+      });
+      return out2;
+    };
+    const out = [...head];
+    items.forEach((it, n) => {
+      if (n) out.push({ k: "op", v: "," });
+      if (it.alias) {
+        const tailToks = it.toks.slice(it.expr.length);
+        out.push(...expand(it.expr, [it.alias]), ...tailToks);
+      } else out.push(...expand(it.toks, []));
+    });
+    return out;
+  }
+  function expandSelectAliases(toks) {
+    const out = [];
+    let depth = 0;
+    for (let i2 = 0; i2 < toks.length; i2++) {
+      const t = toks[i2];
+      if (isOp(t, "(")) depth++;
+      else if (isOp(t, ")")) depth--;
+      if (depth === 0 && isWord(t, /^select$/i)) {
+        let j = i2 + 1, d = 0;
+        for (; j < toks.length; j++) {
+          const u = toks[j];
+          if (isOp(u, "(")) d++;
+          else if (isOp(u, ")")) {
+            if (d === 0) break;
+            d--;
+          } else if (d === 0 && (isOp(u, ";") || isWord(u, /^(from|into|where|group|having|order|union|pivot)$/i))) break;
+        }
+        out.push(t, ...rewriteSelectList(toks.slice(i2 + 1, j)));
+        i2 = j - 1;
+        continue;
+      }
+      out.push(t);
+    }
+    return out;
+  }
+  var FROM_END = /^(where|group|having|order|union|pivot)$/i;
+  function markDistinctRow(toks) {
+    let depth = 0;
+    for (let i2 = 0; i2 < toks.length; i2++) {
+      const t = toks[i2];
+      if (isOp(t, "(")) depth++;
+      else if (isOp(t, ")")) depth--;
+      if (!(depth === 0 && isWord(t, /^select$/i))) continue;
+      let j = i2 + 1, d = 0, dr = null, star = false;
+      const quals = /* @__PURE__ */ new Set();
+      for (; j < toks.length; j++) {
+        const u = toks[j];
+        if (isOp(u, "(")) d++;
+        else if (isOp(u, ")")) {
+          if (d === 0) break;
+          d--;
+        } else if (d === 0 && (isOp(u, ";") || isWord(u, /^(from|into|where|group|having|order|union)$/i))) break;
+        if (!dr && isWord(u, /^distinctrow$/i)) dr = u;
+        if ((u.k === "br" || u.k === "word") && isOp(sig(toks, j + 1, 1), ".")) quals.add(u.v.toLowerCase());
+        if (d === 0 && isOp(u, "*") && !isOp(sig(toks, j - 1, -1), ".")) {
+          const pv = sig(toks, j - 1, -1), nx = sig(toks, j + 1, 1);
+          const startsItem = isOp(pv, ",") || isWord(pv, /^(select|distinct|distinctrow|all|percent)$/i) || pv && pv.k === "num";
+          const endsItem = !nx || isOp(nx, ",") || isWord(nx, /^(from|into)$/i);
+          if (startsItem && endsItem) star = true;
+        }
+      }
+      if (!dr) continue;
+      if (star) {
+        dr.drop = true;
+        continue;
+      }
+      if (!isWord(toks[j], /^from$/i)) continue;
+      const tables = [];
+      let fd2 = 0;
+      for (let k = j + 1; k < toks.length; k++) {
+        const u = toks[k];
+        if (isOp(u, "(")) {
+          fd2++;
+          continue;
+        }
+        if (isOp(u, ")")) {
+          if (fd2 === 0) break;
+          fd2--;
+          continue;
+        }
+        if (fd2 === 0 && (isOp(u, ";") || isWord(u, FROM_END))) break;
+        if (u.k !== "br" && u.k !== "word") continue;
+        const pv = sig(toks, k - 1, -1);
+        if (!(isWord(pv, /^(from|join)$/i) || isOp(pv, ",") || isOp(pv, "("))) continue;
+        if (isOp(sig(toks, k + 1, 1), ".") || isWord(u, /^select$/i)) continue;
+        let key2 = u.v;
+        let n = k + 1;
+        while (n < toks.length && toks[n].k === "ws") n++;
+        if (isWord(toks[n], /^as$/i)) {
+          let m = n + 1;
+          while (m < toks.length && toks[m].k === "ws") m++;
+          if (toks[m]) key2 = toks[m].v;
+        }
+        tables.push(key2.toLowerCase());
+      }
+      if (tables.length && tables.every((k) => quals.has(k))) dr.drop = true;
+    }
+    return toks;
+  }
+  function toSqlite(accessSql, opts = {}) {
+    const toks = markDistinctRow(expandSelectAliases(tokenize(String(accessSql))));
+    const params = new Map((opts.params || []).map((p) => [String(p.name).toLowerCase(), p]));
+    const out = [];
+    const limits = [];
+    let depth = 0;
+    let i2 = 0;
+    let likeDepth = -1, likeEscape = false;
+    const endLike = () => {
+      if (likeDepth < 0) return;
+      if (likeEscape) out.push({ k: "raw", v: " ESCAPE '\\' " });
+      likeDepth = -1;
+      likeEscape = false;
+    };
+    const prevSig = () => {
+      for (let j = out.length - 1; j >= 0; j--) if (out[j].k !== "ws") return out[j];
+      return null;
+    };
+    const nextSig = (from) => {
+      for (let j = from; j < toks.length; j++) if (toks[j].k !== "ws") return { t: toks[j], j };
+      return null;
+    };
+    const flushLimit = (d) => {
+      const idx = limits.findIndex((l) => l.depth === d);
+      if (idx >= 0) {
+        out.push({ k: "raw", v: ` LIMIT ${limits[idx].n}` });
+        limits.splice(idx, 1);
+      }
+    };
+    const first = nextSig(0);
+    if (first && first.t.k === "word" && /^parameters$/i.test(first.t.v)) {
+      let j = first.j;
+      while (j < toks.length && !(toks[j].k === "op" && toks[j].v === ";")) j++;
+      i2 = j + 1;
+    }
+    for (; i2 < toks.length; i2++) {
+      const t = toks[i2];
+      const low = t.k === "word" ? t.v.toLowerCase() : "";
+      if (t.k === "ws") {
+        out.push(t);
+        continue;
+      }
+      if (t.k === "str") {
+        if (likeDepth >= 0) {
+          const { pattern, escape } = likePattern(t.v);
+          if (escape) likeEscape = true;
+          out.push({ k: "raw", v: sqlStr(pattern) });
+        } else out.push({ k: "raw", v: sqlStr(t.v) });
+        continue;
+      }
+      if (t.k === "date") {
+        const d = parseAccessDate(t.v);
+        if (!d) throw new UntranslatableError(`#${t.v}# is not a date AccessLens can read`);
+        out.push({ k: "raw", v: sqlStr(d) });
+        continue;
+      }
+      if (t.k === "br") {
+        let name = t.v, j = i2;
+        for (; ; ) {
+          const bang = toks[j + 1], nxt = toks[j + 2];
+          if (bang && bang.k === "op" && bang.v === "!" && nxt && (nxt.k === "br" || nxt.k === "word")) {
+            name += "!" + nxt.v;
+            j += 2;
+          } else break;
+        }
+        const p2 = params.get(name.toLowerCase());
+        if (p2) {
+          out.push({ k: "raw", v: paramLiteral(p2.value, p2.type) });
+          i2 = j;
+          continue;
+        }
+        if (j !== i2) throw new UntranslatableError(`it reads a value from an Access form (${name.split("!").map((x2) => `[${x2}]`).join("!")})`);
+        out.push({ k: "raw", v: `[${t.v}]` });
+        continue;
+      }
+      if (t.k === "num") {
+        out.push(t);
+        continue;
+      }
+      if (t.k === "op") {
+        if (t.v === "&") {
+          out.push({ k: "raw", v: "||" });
+          continue;
+        }
+        if (t.v === "!") {
+          const p2 = prevSig();
+          throw new UntranslatableError(`it uses the ! operator${p2 ? ` after ${p2.v}` : ""} (a form or recordset reference)`);
+        }
+        if (t.v === "\\") throw new UntranslatableError("it uses \\ (integer division), which SQLite writes differently");
+        if (t.v === "^") throw new UntranslatableError("it uses ^ (power), which SQLite does not have");
+        if (t.v === "(") {
+          depth++;
+          out.push(t);
+          continue;
+        }
+        if (t.v === ")") {
+          if (likeDepth >= depth) endLike();
+          flushLimit(depth);
+          depth--;
+          out.push(t);
+          continue;
+        }
+        if (t.v === ";") {
+          endLike();
+          flushLimit(0);
+          continue;
+        }
+        if (t.v === "," && likeDepth >= depth) endLike();
+        out.push(t);
+        continue;
+      }
+      const p = prevSig();
+      const afterDot = p && p.k === "op" && p.v === ".";
+      const nx = nextSig(i2 + 1);
+      const isCall = nx && nx.t.k === "op" && nx.t.v === "(";
+      if (afterDot || p && p.k === "word" && /^as$/i.test(p.v)) {
+        out.push(SQLITE_KEYWORDS.has(low) ? { k: "raw", v: `[${t.v}]` } : t);
+        continue;
+      }
+      if (!isCall && likeDepth >= depth) endLike();
+      if (low === "like") {
+        out.push(t);
+        likeDepth = depth;
+        continue;
+      }
+      if (low === "union" && limits.some((l) => l.depth === depth)) throw new UntranslatableError("it uses TOP inside a UNION, which SQLite applies differently");
+      if (low === "transform" || low === "pivot") throw new UntranslatableError("it is a crosstab query (TRANSFORM \u2026 PIVOT), which SQLite cannot run");
+      if (low === "distinctrow") {
+        if (t.drop) {
+          if (toks[i2 + 1] && toks[i2 + 1].k === "ws") i2++;
+        } else out.push({ k: "raw", v: "DISTINCT" });
+        continue;
+      }
+      if (low === "top") {
+        const n = nextSig(i2 + 1);
+        if (!n || n.t.k !== "num") throw new UntranslatableError("TOP is not followed by a number");
+        const after = nextSig(n.j + 1);
+        if (after && after.t.k === "word" && /^percent$/i.test(after.t.v)) throw new UntranslatableError("it uses TOP \u2026 PERCENT, which SQLite cannot express");
+        limits.push({ depth, n: n.t.v });
+        i2 = n.j;
+        if (toks[i2 + 1] && toks[i2 + 1].k === "ws") i2++;
+        continue;
+      }
+      if (low === "true" || low === "yes") {
+        out.push({ k: "raw", v: "-1" });
+        continue;
+      }
+      if (low === "false" || low === "no") {
+        out.push({ k: "raw", v: "0" });
+        continue;
+      }
+      if (low === "mod") {
+        out.push({ k: "raw", v: "%" });
+        continue;
+      }
+      if (low === "in" && nx && nx.t.k === "str") throw new UntranslatableError("it reads tables from another database file (IN '\u2026')");
+      if (isCall && FN_SET.has(low)) {
+        out.push({ k: "raw", v: "acc_" + low });
+        continue;
+      }
+      out.push(t);
+    }
+    endLike();
+    flushLimit(0);
+    if (limits.length) throw new UntranslatableError("a TOP clause could not be placed");
+    const sql = out.map((t) => t.v).join("").trim();
+    if (!sql) throw new UntranslatableError("the query is empty");
+    return { sql: sql + ";" };
+  }
+
+  // src/console.mjs
+  init_buffer_shim();
+
+  // src/accessfns.mjs
+  init_buffer_shim();
+  var pad2 = (x2, w = 2) => String(x2).padStart(w, "0");
+  var DAY0 = Date.UTC(1899, 11, 30);
+  function toMs(v) {
+    if (v === null || v === void 0 || v === "") return null;
+    if (typeof v === "number") return Number.isFinite(v) ? DAY0 + Math.round(v * 864e5) : null;
+    const s = String(v).trim();
+    let m = /^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{2}):(\d{2})(?::(\d{2}))?)?/.exec(s);
+    if (m) return Date.UTC(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0), +(m[6] || 0));
+    m = /^(\d{1,2})\/(\d{1,2})\/(\d{4}|\d{2})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?)?$/i.exec(s);
+    if (m) {
+      let y = +m[3];
+      if (m[3].length === 2) y += y < 30 ? 2e3 : 1900;
+      let H = +(m[4] || 0);
+      if (m[7]) {
+        const pm = /pm/i.test(m[7]);
+        if (H === 12) H = pm ? 12 : 0;
+        else if (pm) H += 12;
+      }
+      return Date.UTC(y, +m[1] - 1, +m[2], H, +(m[5] || 0), +(m[6] || 0));
+    }
+    m = /^(\d{1,2}):(\d{2})(?::(\d{2}))?\s*(AM|PM)?$/i.exec(s);
+    if (m) {
+      let H = +m[1];
+      if (m[4]) {
+        const pm = /pm/i.test(m[4]);
+        if (H === 12) H = pm ? 12 : 0;
+        else if (pm) H += 12;
+      }
+      return Date.UTC(1899, 11, 30, H, +m[2], +(m[3] || 0));
+    }
+    return null;
+  }
+  function fromMs(ms) {
+    if (ms === null || !Number.isFinite(ms)) return null;
+    const d = new Date(ms);
+    return `${pad2(d.getUTCFullYear(), 4)}-${pad2(d.getUTCMonth() + 1)}-${pad2(d.getUTCDate())} ${pad2(d.getUTCHours())}:${pad2(d.getUTCMinutes())}:${pad2(d.getUTCSeconds())}`;
+  }
+  function needDate(v, fn) {
+    if (v === null || v === void 0) return null;
+    const ms = toMs(v);
+    if (ms === null) throw new Error(`${fn}: "${v}" is not a date`);
+    return new Date(ms);
+  }
+  var nowLocalMs = () => {
+    const n = /* @__PURE__ */ new Date();
+    return Date.UTC(n.getFullYear(), n.getMonth(), n.getDate(), n.getHours(), n.getMinutes(), n.getSeconds());
+  };
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  var DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+  function addMonths(d, n) {
+    const y = d.getUTCFullYear(), m = d.getUTCMonth() + n;
+    const last = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+    return Date.UTC(y, m, Math.min(d.getUTCDate(), last), d.getUTCHours(), d.getUTCMinutes(), d.getUTCSeconds());
+  }
+  var INTERVAL = (s, fn) => {
+    const k = String(s ?? "").toLowerCase();
+    if (!["yyyy", "q", "m", "y", "d", "w", "ww", "h", "n", "s"].includes(k)) throw new Error(`${fn}: "${s}" is not an interval (use yyyy, q, m, y, d, w, ww, h, n or s)`);
+    return k;
+  };
+  var dayNo = (d) => Math.floor(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()) / 864e5);
+  function datePart(interval, v, firstDay = 1) {
+    const k = INTERVAL(interval, "DatePart");
+    const d = needDate(v, "DatePart");
+    if (!d) return null;
+    const fd2 = Number(firstDay) || 1;
+    switch (k) {
+      case "yyyy":
+        return d.getUTCFullYear();
+      case "q":
+        return Math.floor(d.getUTCMonth() / 3) + 1;
+      case "m":
+        return d.getUTCMonth() + 1;
+      case "y":
+        return dayNo(d) - dayNo(new Date(Date.UTC(d.getUTCFullYear(), 0, 1))) + 1;
+      case "d":
+        return d.getUTCDate();
+      case "w":
+        return (d.getUTCDay() - (fd2 - 1) + 7) % 7 + 1;
+      case "ww": {
+        const jan1 = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+        const offset = (jan1.getUTCDay() - (fd2 - 1) + 7) % 7;
+        return Math.floor((dayNo(d) - dayNo(jan1) + offset) / 7) + 1;
+      }
+      case "h":
+        return d.getUTCHours();
+      case "n":
+        return d.getUTCMinutes();
+      default:
+        return d.getUTCSeconds();
+    }
+  }
+  function dateAdd(interval, n, v) {
+    const k = INTERVAL(interval, "DateAdd");
+    const d = needDate(v, "DateAdd");
+    if (!d || n === null || n === void 0) return null;
+    const x2 = Math.trunc(Number(n));
+    const ms = d.getTime();
+    switch (k) {
+      case "yyyy":
+        return fromMs(addMonths(d, 12 * x2));
+      case "q":
+        return fromMs(addMonths(d, 3 * x2));
+      case "m":
+        return fromMs(addMonths(d, x2));
+      case "ww":
+        return fromMs(ms + 7 * x2 * 864e5);
+      case "y":
+      case "d":
+      case "w":
+        return fromMs(ms + x2 * 864e5);
+      case "h":
+        return fromMs(ms + x2 * 36e5);
+      case "n":
+        return fromMs(ms + x2 * 6e4);
+      default:
+        return fromMs(ms + x2 * 1e3);
+    }
+  }
+  function dateDiff(interval, v1, v2, firstDay = 1) {
+    const k = INTERVAL(interval, "DateDiff");
+    const a = needDate(v1, "DateDiff"), b = needDate(v2, "DateDiff");
+    if (!a || !b) return null;
+    const months = (d) => d.getUTCFullYear() * 12 + d.getUTCMonth();
+    switch (k) {
+      case "yyyy":
+        return b.getUTCFullYear() - a.getUTCFullYear();
+      case "q":
+        return b.getUTCFullYear() * 4 + Math.floor(b.getUTCMonth() / 3) - (a.getUTCFullYear() * 4 + Math.floor(a.getUTCMonth() / 3));
+      case "m":
+        return months(b) - months(a);
+      case "y":
+      case "d":
+        return dayNo(b) - dayNo(a);
+      case "w":
+        return Math.trunc((dayNo(b) - dayNo(a)) / 7);
+      case "ww": {
+        const fd2 = (Number(firstDay) || 1) - 1;
+        const wk = (d) => Math.floor((dayNo(d) - 3 - fd2) / 7);
+        return wk(b) - wk(a);
+      }
+      case "h":
+        return Math.floor(b.getTime() / 36e5) - Math.floor(a.getTime() / 36e5);
+      case "n":
+        return Math.floor(b.getTime() / 6e4) - Math.floor(a.getTime() / 6e4);
+      default:
+        return Math.floor(b.getTime() / 1e3) - Math.floor(a.getTime() / 1e3);
+    }
+  }
+  function num(v, fn) {
+    if (v === null || v === void 0) return null;
+    if (typeof v === "number") return v;
+    const s = String(v).trim().replace(/^\$/, "").replace(/,/g, "");
+    if (s === "" || !Number.isFinite(Number(s))) {
+      const ms = toMs(v);
+      if (ms !== null) return (ms - DAY0) / 864e5;
+      throw new Error(`${fn}: "${v}" is not a number`);
+    }
+    return Number(s);
+  }
+  function bankers(x2, digits = 0) {
+    if (x2 === null) return null;
+    const f = 10 ** digits;
+    const y = x2 * f;
+    const fl2 = Math.floor(y);
+    const r = Math.abs(y - fl2 - 0.5) < 1e-9 ? fl2 % 2 === 0 ? fl2 : fl2 + 1 : Math.round(y);
+    return r / f;
+  }
+  function val(v) {
+    if (v === null || v === void 0) return null;
+    const s = String(v).replace(/[\s]/g, "");
+    const m = /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?/i.exec(s);
+    return m ? Number(m[0]) : 0;
+  }
+  function groupThousands(intStr) {
+    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  }
+  function fmtFixed(x2, decimals, thousands) {
+    const neg = x2 < 0;
+    const s = Math.abs(bankers(x2, decimals)).toFixed(decimals);
+    const [i2, f] = s.split(".");
+    return (neg ? "-" : "") + (thousands ? groupThousands(i2) : i2) + (f ? "." + f : "");
+  }
+  function fmtNumberPattern(x2, pattern) {
+    const sections = pattern.split(";");
+    let p = sections[0];
+    let v = x2;
+    if (x2 < 0 && sections[1]) {
+      p = sections[1];
+      v = -x2;
+    }
+    const percent = p.includes("%");
+    if (percent) v *= 100;
+    const m = /[0#,]+(\.[0#]+)?/.exec(p);
+    if (!m) throw new Error(`Format: "${pattern}" is not a number format AccessLens supports`);
+    const decimals = m[1] ? m[1].length - 1 : 0;
+    const minDecimals = m[1] ? (m[1].match(/0/g) || []).length : 0;
+    const intZeros = (m[0].split(".")[0].match(/0/g) || []).length;
+    let [ip, fp = ""] = Math.abs(bankers(v, decimals)).toFixed(decimals).split(".");
+    if (decimals > minDecimals) fp = fp.replace(new RegExp(`0{1,${decimals - minDecimals}}$`), "");
+    ip = ip.replace(/^0+/, "").padStart(intZeros, "0");
+    if (m[0].includes(",")) ip = groupThousands(ip);
+    const body = (v < 0 && (ip + fp).replace(/0/g, "") ? "-" : "") + ip + (fp ? "." + fp : "");
+    const literal = (s) => s.replace(/"([^"]*)"/g, "$1").replace(/\\(.)/g, "$1");
+    return literal(p.slice(0, m.index)) + body + literal(p.slice(m.index + m[0].length));
+  }
+  function fmtDatePattern(d, pattern) {
+    const H = d.getUTCHours(), h12 = H % 12 || 12;
+    const ampm = /am\/pm|a\/p/i.test(pattern);
+    let out = "";
+    const p = pattern;
+    for (let i2 = 0; i2 < p.length; ) {
+      const rest = p.slice(i2);
+      let m;
+      if (rest[0] === '"') {
+        const j = p.indexOf('"', i2 + 1);
+        out += p.slice(i2 + 1, j < 0 ? p.length : j);
+        i2 = j < 0 ? p.length : j + 1;
+        continue;
+      }
+      if (rest[0] === "\\") {
+        out += rest[1] || "";
+        i2 += 2;
+        continue;
+      }
+      if (m = /^AM\/PM/i.exec(rest)) {
+        const up = m[0][0] === "A";
+        out += H < 12 ? up ? "AM" : "am" : up ? "PM" : "pm";
+        i2 += 5;
+        continue;
+      }
+      if (m = /^A\/P/i.exec(rest)) {
+        const up = m[0][0] === "A";
+        out += H < 12 ? up ? "A" : "a" : up ? "P" : "p";
+        i2 += 3;
+        continue;
+      }
+      if (m = /^(yyyy|yy|q|mmmm|mmm|mm|m|dddd|ddd|dd|d|hh|h|nn|n|ss|s|ww|w|y)/i.exec(rest)) {
+        const t = m[0].toLowerCase();
+        const map = {
+          yyyy: pad2(d.getUTCFullYear(), 4),
+          yy: pad2(d.getUTCFullYear() % 100),
+          q: String(Math.floor(d.getUTCMonth() / 3) + 1),
+          mmmm: MONTHS[d.getUTCMonth()],
+          mmm: MONTHS[d.getUTCMonth()].slice(0, 3),
+          mm: pad2(d.getUTCMonth() + 1),
+          m: String(d.getUTCMonth() + 1),
+          dddd: DAYS[d.getUTCDay()],
+          ddd: DAYS[d.getUTCDay()].slice(0, 3),
+          dd: pad2(d.getUTCDate()),
+          d: String(d.getUTCDate()),
+          hh: pad2(ampm ? h12 : H),
+          h: String(ampm ? h12 : H),
+          nn: pad2(d.getUTCMinutes()),
+          n: String(d.getUTCMinutes()),
+          ss: pad2(d.getUTCSeconds()),
+          s: String(d.getUTCSeconds()),
+          ww: String(datePart("ww", fromMs(d.getTime()))),
+          w: String(d.getUTCDay() + 1),
+          y: String(datePart("y", fromMs(d.getTime())))
+        };
+        out += map[t];
+        i2 += m[0].length;
+        continue;
+      }
+      if (/[\s/\-:.,]/.test(rest[0])) {
+        out += rest[0];
+        i2++;
+        continue;
+      }
+      throw new Error(`Format: "${pattern}" is not a date format AccessLens supports`);
+    }
+    return out;
+  }
+  var NAMED_DATE = {
+    "general date": (d) => d.getUTCHours() || d.getUTCMinutes() || d.getUTCSeconds() ? fmtDatePattern(d, "m/d/yyyy h:nn:ss AM/PM") : fmtDatePattern(d, "m/d/yyyy"),
+    "short date": (d) => fmtDatePattern(d, "m/d/yyyy"),
+    "medium date": (d) => fmtDatePattern(d, "dd-mmm-yy"),
+    "long date": (d) => fmtDatePattern(d, "dddd, mmmm d, yyyy"),
+    "short time": (d) => fmtDatePattern(d, "hh:nn"),
+    "medium time": (d) => fmtDatePattern(d, "hh:nn AM/PM"),
+    "long time": (d) => fmtDatePattern(d, "h:nn:ss AM/PM")
+  };
+  function format2(v, fmt2) {
+    if (v === null || v === void 0) return null;
+    if (fmt2 === null || fmt2 === void 0 || fmt2 === "") return String(v);
+    const f = String(fmt2);
+    const low = f.toLowerCase();
+    if (NAMED_DATE[low]) {
+      const d2 = needDate(v, "Format");
+      return NAMED_DATE[low](d2);
+    }
+    if (low === "general number") return String(num(v, "Format"));
+    if (low === "currency") {
+      const x2 = num(v, "Format");
+      const s = "$" + fmtFixed(Math.abs(x2), 2, true);
+      return x2 < 0 ? `(${s})` : s;
+    }
+    if (low === "fixed") return fmtFixed(num(v, "Format"), 2, false);
+    if (low === "standard") return fmtFixed(num(v, "Format"), 2, true);
+    if (low === "percent") return fmtFixed(num(v, "Format") * 100, 2, false) + "%";
+    if (low === "yes/no" || low === "true/false" || low === "on/off") {
+      const t = num(v, "Format") !== 0;
+      return { "yes/no": t ? "Yes" : "No", "true/false": t ? "True" : "False", "on/off": t ? "On" : "Off" }[low];
+    }
+    if (/[0#]/.test(f) && !/[ymdhnsq]/i.test(f.replace(/"[^"]*"/g, ""))) return fmtNumberPattern(num(v, "Format"), f);
+    const d = needDate(v, "Format");
+    return fmtDatePattern(d, f);
+  }
+  var str = (v) => v === null || v === void 0 ? null : v instanceof Uint8Array ? `[binary ${v.length} bytes]` : String(v);
+  var FUNCTIONS = {
+    nz: [(v, d) => v === null || v === void 0 ? d === void 0 ? "" : d : v, 1, 2],
+    isnull: [(v) => v === null || v === void 0 ? -1 : 0, 1, 1],
+    ccur: [(v) => {
+      const x2 = num(v, "CCur");
+      return x2 === null ? null : bankers(x2, 4);
+    }, 1, 1],
+    cdbl: [(v) => num(v, "CDbl"), 1, 1],
+    csng: [(v) => {
+      const x2 = num(v, "CSng");
+      return x2 === null ? null : Math.fround(x2);
+    }, 1, 1],
+    cint: [(v) => bankers(num(v, "CInt")), 1, 1],
+    clng: [(v) => bankers(num(v, "CLng")), 1, 1],
+    cbyte: [(v) => bankers(num(v, "CByte")), 1, 1],
+    cstr: [(v) => str(v), 1, 1],
+    cdate: [(v) => {
+      if (v === null) return null;
+      const ms = toMs(v);
+      if (ms === null) throw new Error(`CDate: "${v}" is not a date`);
+      return fromMs(ms);
+    }, 1, 1],
+    cbool: [(v) => {
+      const x2 = num(v, "CBool");
+      return x2 === null ? null : x2 !== 0 ? -1 : 0;
+    }, 1, 1],
+    val: [(v) => val(v), 1, 1],
+    int: [(v) => {
+      const x2 = num(v, "Int");
+      return x2 === null ? null : Math.floor(x2);
+    }, 1, 1],
+    fix: [(v) => {
+      const x2 = num(v, "Fix");
+      return x2 === null ? null : Math.trunc(x2);
+    }, 1, 1],
+    sgn: [(v) => {
+      const x2 = num(v, "Sgn");
+      return x2 === null ? null : Math.sign(x2);
+    }, 1, 1],
+    round: [(v, n) => {
+      const x2 = num(v, "Round");
+      return x2 === null ? null : bankers(x2, Number(n) || 0);
+    }, 1, 2],
+    len: [(v) => {
+      const s = str(v);
+      return s === null ? null : s.length;
+    }, 1, 1],
+    left: [(v, n) => {
+      const s = str(v);
+      return s === null ? null : s.slice(0, Math.max(0, Number(n) || 0));
+    }, 2, 2],
+    right: [(v, n) => {
+      const s = str(v);
+      if (s === null) return null;
+      const k = Math.max(0, Number(n) || 0);
+      return k ? s.slice(-k) : "";
+    }, 2, 2],
+    mid: [(v, start, len) => {
+      const s = str(v);
+      if (s === null) return null;
+      const st = Math.max(1, Number(start) || 1) - 1;
+      return len === void 0 || len === null ? s.slice(st) : s.slice(st, st + Math.max(0, Number(len) || 0));
+    }, 2, 3],
+    ucase: [(v) => {
+      const s = str(v);
+      return s === null ? null : s.toUpperCase();
+    }, 1, 1],
+    lcase: [(v) => {
+      const s = str(v);
+      return s === null ? null : s.toLowerCase();
+    }, 1, 1],
+    instr: [(...a) => {
+      let start = 1, s1, s2, compare = 1;
+      if (a.length >= 3 && typeof a[0] === "number") {
+        [start, s1, s2] = a;
+        if (a.length === 4) compare = Number(a[3]);
+      } else {
+        [s1, s2] = a;
+      }
+      if (s1 === null || s2 === null || s1 === void 0 || s2 === void 0) return null;
+      let h = String(s1), n = String(s2);
+      if (compare !== 0) {
+        h = h.toLowerCase();
+        n = n.toLowerCase();
+      }
+      return h.indexOf(n, Math.max(0, start - 1)) + 1;
+    }, 2, 4],
+    space: [(n) => " ".repeat(Math.max(0, Number(n) || 0)), 1, 1],
+    string: [(n, ch) => {
+      const c = str(ch);
+      return c === null ? null : (typeof ch === "number" ? String.fromCharCode(ch) : c[0] || "").repeat(Math.max(0, Number(n) || 0));
+    }, 2, 2],
+    year: [(v) => {
+      const d = needDate(v, "Year");
+      return d ? d.getUTCFullYear() : null;
+    }, 1, 1],
+    month: [(v) => {
+      const d = needDate(v, "Month");
+      return d ? d.getUTCMonth() + 1 : null;
+    }, 1, 1],
+    day: [(v) => {
+      const d = needDate(v, "Day");
+      return d ? d.getUTCDate() : null;
+    }, 1, 1],
+    hour: [(v) => {
+      const d = needDate(v, "Hour");
+      return d ? d.getUTCHours() : null;
+    }, 1, 1],
+    minute: [(v) => {
+      const d = needDate(v, "Minute");
+      return d ? d.getUTCMinutes() : null;
+    }, 1, 1],
+    second: [(v) => {
+      const d = needDate(v, "Second");
+      return d ? d.getUTCSeconds() : null;
+    }, 1, 1],
+    weekday: [(v, fd2) => datePart("w", v, fd2), 1, 2],
+    date: [() => fromMs(nowLocalMs()).slice(0, 10) + " 00:00:00", 0, 0],
+    now: [() => fromMs(nowLocalMs()), 0, 0],
+    time: [() => fromMs(nowLocalMs()).slice(11), 0, 0],
+    dateserial: [(y, m, d) => y === null || m === null || d === null ? null : fromMs(Date.UTC(Number(y), Number(m) - 1, Number(d))), 3, 3],
+    datevalue: [(v) => {
+      const ms = toMs(v);
+      return ms === null ? null : fromMs(ms).slice(0, 10) + " 00:00:00";
+    }, 1, 1],
+    timeserial: [(h, n, s) => fromMs(Date.UTC(1899, 11, 30, Number(h) || 0, Number(n) || 0, Number(s) || 0)), 3, 3],
+    datepart: [(i2, v, fd2) => datePart(i2, v, fd2), 2, 4],
+    dateadd: [(i2, n, v) => dateAdd(i2, n, v), 3, 3],
+    datediff: [(i2, a, b, fd2) => dateDiff(i2, a, b, fd2), 3, 5],
+    monthname: [(m, abbr) => {
+      const k = Number(m);
+      if (!(k >= 1 && k <= 12)) return null;
+      const s = MONTHS[k - 1];
+      return abbr && Number(abbr) !== 0 ? s.slice(0, 3) : s;
+    }, 1, 2],
+    format: [(v, f) => format2(v, f), 1, 2]
+  };
+  var AGGREGATES = {
+    first: { init: () => ({ set: false, v: null }), step: (s, v) => {
+      if (!s.set) {
+        s.set = true;
+        s.v = v;
+      }
+      return s;
+    }, finalize: (s) => s.v },
+    last: { init: () => ({ v: null }), step: (s, v) => {
+      s.v = v;
+      return s;
+    }, finalize: (s) => s.v }
+  };
+  var PLAIN_NAMES = [
+    "nz",
+    "ccur",
+    "cdbl",
+    "csng",
+    "cint",
+    "clng",
+    "cbyte",
+    "cstr",
+    "cdate",
+    "cbool",
+    "val",
+    "fix",
+    "sgn",
+    "len",
+    "mid",
+    "ucase",
+    "lcase",
+    "space",
+    "year",
+    "month",
+    "day",
+    "hour",
+    "minute",
+    "second",
+    "weekday",
+    "now",
+    "dateserial",
+    "datevalue",
+    "timeserial",
+    "datepart",
+    "dateadd",
+    "datediff",
+    "monthname"
+  ];
+  function withArity(fn, n, errors) {
+    const w = function(...args) {
+      try {
+        return fn(...args);
+      } catch (e) {
+        errors.push(String(e && e.message || e));
+        throw e;
+      }
+    };
+    Object.defineProperty(w, "length", { value: n });
+    return w;
+  }
+  function registerAccessFunctions(db) {
+    const errors = [];
+    for (const [name, [fn, min, max]] of Object.entries(FUNCTIONS)) {
+      for (let n = min; n <= max; n++) {
+        db.create_function("acc_" + name, withArity(fn, n, errors));
+        if (PLAIN_NAMES.includes(name)) db.create_function(name, withArity(fn, n, errors));
+      }
+    }
+    for (const [name, agg] of Object.entries(AGGREGATES)) db.create_aggregate("acc_" + name, agg);
+    return errors;
+  }
+
+  // src/console.mjs
+  var COUNT_CAP = 1e6;
+  function message(e, errors) {
+    const m = String(e && e.message || e || "").trim();
+    const fromFn = errors && errors.length ? errors[errors.length - 1] : "";
+    if (errors) errors.length = 0;
+    return fromFn || m || "The query failed.";
+  }
+  function translateQuery(q, params) {
+    if (!q) return { error: "There is no saved query by that name." };
+    if (!q.runnable || !q.accessSql) return { error: q.note || "This query cannot run here." };
+    try {
+      return { sql: toSqlite(q.accessSql, { params }).sql };
+    } catch (e) {
+      return { error: e.message, untranslatable: !!e.untranslatable };
+    }
+  }
+  function createViews(db, queries2, errors = []) {
+    const status = {};
+    for (const q of queries2) {
+      if (!q.runnable) {
+        status[q.name] = { state: "skip" };
+        continue;
+      }
+      if (q.params.length) {
+        status[q.name] = { state: "params" };
+        continue;
+      }
+      const t = translateQuery(q);
+      if (t.error) {
+        status[q.name] = { state: "error", error: t.error };
+        continue;
+      }
+      try {
+        db.run(`CREATE VIEW ${quoteId(q.name)} AS ${t.sql.replace(/;\s*$/, "")}`);
+        status[q.name] = { state: "view" };
+      } catch (e) {
+        status[q.name] = { state: "error", error: message(e, errors) };
+      }
+    }
+    for (const q of queries2) {
+      if (status[q.name].state !== "view") continue;
+      try {
+        db.prepare(`SELECT * FROM ${quoteId(q.name)} LIMIT 0`).free();
+      } catch (e) {
+        status[q.name] = { state: "error", error: message(e, errors) };
+      }
+    }
+    return status;
+  }
+  async function buildConsole(SQL, sources, queries2, opts = {}) {
+    const loaded = await loadSqlite(SQL, sources, [], { ...opts, console: true });
+    const { db } = loaded;
+    try {
+      const errors = registerAccessFunctions(db);
+      const views = createViews(db, queries2 || [], errors);
+      return { db, errors, views, renamed: loaded.renamed, report: loaded.report };
+    } catch (e) {
+      try {
+        db.close();
+      } catch {
+      }
+      throw e;
+    }
+  }
+  var cell = (v) => v instanceof Uint8Array ? `[binary ${v.length} bytes]` : typeof v === "number" && !Number.isInteger(v) && Number.isFinite(v) ? Number(v.toPrecision(15)) : v;
+  var cellText2 = (v) => v === null || v === void 0 ? "" : String(cell(v));
+  var totalChanges = (db) => db.exec("SELECT total_changes()")[0].values[0][0];
+  function runQuery(db, sql, { maxRows = 1e3, errors = [] } = {}) {
+    errors.length = 0;
+    let result = null, statements = 0;
+    const before = totalChanges(db);
+    try {
+      for (const stmt of db.iterateStatements(String(sql))) {
+        statements++;
+        try {
+          const columns = stmt.getColumnNames();
+          if (columns.length) {
+            const rows = [];
+            let total = 0, capped = false;
+            while (stmt.step()) {
+              if (rows.length < maxRows) rows.push(stmt.get().map(cell));
+              if (++total >= COUNT_CAP) {
+                capped = true;
+                break;
+              }
+            }
+            result = { columns, rows, total, capped };
+          } else {
+            while (stmt.step()) {
+            }
+          }
+        } finally {
+          stmt.free();
+        }
+      }
+    } catch (e) {
+      if (isWasmOom(e)) throw new SqliteMemoryError(e);
+      throw new Error(message(e, errors));
+    }
+    if (!statements) throw new Error("There is no SQL statement to run.");
+    const changes = totalChanges(db) - before;
+    return result ? { ...result, changes } : { columns: [], rows: [], total: 0, capped: false, changes };
+  }
+  function queryCsv(db, sql, { errors = [] } = {}) {
+    errors.length = 0;
+    let lines = null;
+    try {
+      for (const stmt of db.iterateStatements(String(sql))) {
+        try {
+          const columns = stmt.getColumnNames();
+          if (!columns.length) {
+            while (stmt.step()) {
+            }
+            continue;
+          }
+          lines = ["\uFEFF" + columns.map(csvEscape).join(",")];
+          while (stmt.step()) lines.push(stmt.get().map((v) => csvEscape(cellText2(v))).join(","));
+        } finally {
+          stmt.free();
+        }
+      }
+    } catch (e) {
+      if (isWasmOom(e)) throw new SqliteMemoryError(e);
+      throw new Error(message(e, errors));
+    }
+    if (!lines) throw new Error("This SQL returns no rows to download.");
+    return { csv: lines.join("\r\n"), rows: lines.length - 1 };
+  }
+
   // src/worker_src.mjs
   var reader = null;
   var fileName = "";
   var relationships = [];
+  var queries = [];
+  var consoleDb = null;
   var sqlPromise = null;
   var getSql = () => sqlPromise ||= (0, import_sql_wasm_browser.default)({ wasmBinary: sql_wasm_browser_default });
+  function closeConsole() {
+    if (consoleDb) {
+      try {
+        consoleDb.db.close();
+      } catch {
+      }
+      consoleDb = null;
+    }
+  }
+  async function ensureConsole(opts) {
+    if (consoleDb) return consoleDb;
+    const SQL = await getSql();
+    const srcs = reader.getTableNames().map((n) => {
+      const s = source(n);
+      return { ...s, cols: s.colsFull };
+    });
+    consoleDb = await buildConsole(SQL, srcs, queries, opts);
+    return consoleDb;
+  }
+  function queryList() {
+    return queries.map((q) => {
+      let sqliteSql = null, translateError = "";
+      if (q.runnable) {
+        try {
+          sqliteSql = toSqlite(q.accessSql).sql;
+        } catch (e) {
+          translateError = e.message;
+        }
+      }
+      return { ...q, sqliteSql, translateError };
+    });
+  }
   var cancelled = /* @__PURE__ */ new Set();
   var yieldTick = () => new Promise((r) => setTimeout(r, 0));
   function isPasswordError(e) {
@@ -24804,6 +26270,12 @@ ${lines.join(",\n")}
         const { bytes, password, name } = ev.data;
         reader = password ? new MDBReader(Buffer.from(bytes), { password }) : new MDBReader(Buffer.from(bytes));
         fileName = name || "database";
+        closeConsole();
+        try {
+          queries = readSavedQueries(reader);
+        } catch {
+          queries = [];
+        }
         const names = reader.getTableNames();
         const tables = names.map(tableMeta);
         relationships = readRelationships(reader);
@@ -24812,7 +26284,7 @@ ${lines.join(",\n")}
           linkedTables = reader.getTableNames({ normalTables: false, linkedTables: true }).length;
         } catch {
         }
-        self.postMessage({ id, ok: true, fileName, tables, relationships, linkedTables });
+        self.postMessage({ id, ok: true, fileName, tables, relationships, linkedTables, queries: queryList() });
       } else if (op === "page") {
         const { name, offset, limit } = ev.data;
         self.postMessage({ id, ok: true, rows: getPage(name, offset, limit) });
@@ -24843,6 +26315,7 @@ ${lines.join(",\n")}
           const s = source(n);
           return { ...s, cols: s.colsFull };
         });
+        if (op === "sqlite") closeConsole();
         if (op === "sql") {
           const { sql, skippedFks } = await buildSqlText(srcs, relationships, { ...opts, fileName, schemaOnly: ev.data.schemaOnly });
           self.postMessage({ id, ok: true, sql, skippedFks: skippedFks.length });
@@ -24850,6 +26323,22 @@ ${lines.join(",\n")}
           const SQL = await getSql();
           const { bytes, report, skippedFks } = await buildSqliteFile(SQL, srcs, relationships, opts);
           self.postMessage({ id, ok: true, bytes, report, skippedFks: skippedFks.length }, [bytes.buffer]);
+        }
+      } else if (op === "sqlRun" || op === "sqlCsv") {
+        const fresh = !consoleDb;
+        const c = await ensureConsole(opts);
+        let sql = ev.data.sql;
+        if (ev.data.query) {
+          const t = translateQuery(queries.find((q) => q.name === ev.data.query), ev.data.params || []);
+          if (t.error) throw new Error(`This query cannot run here: ${t.error}.`);
+          sql = t.sql;
+        }
+        if (op === "sqlRun") {
+          const res = runQuery(c.db, sql, { maxRows: ev.data.maxRows, errors: c.errors });
+          self.postMessage({ id, ok: true, ...res, built: fresh, views: c.views, renamed: c.renamed });
+        } else {
+          const res = queryCsv(c.db, sql, { errors: c.errors });
+          self.postMessage({ id, ok: true, ...res });
         }
       } else {
         self.postMessage({ id, ok: false, error: "unknown op " + op });

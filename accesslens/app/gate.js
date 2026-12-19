@@ -22,10 +22,13 @@ var ALGate = (() => {
   __export(gate_exports, {
     FREE_MAX_ROWS: () => FREE_MAX_ROWS,
     FREE_MAX_TABLES: () => FREE_MAX_TABLES,
+    FREE_QUERY_ROWS: () => FREE_QUERY_ROWS,
     GATED_ACTIONS: () => GATED_ACTIONS,
     KEY_EMPTY_REASON: () => KEY_EMPTY_REASON,
     KEY_NOT_FOUND_REASON: () => KEY_NOT_FOUND_REASON,
     PRO_KEY: () => PRO_KEY,
+    PRO_QUERY_ROWS: () => PRO_QUERY_ROWS,
+    QUERY_ACTIONS: () => QUERY_ACTIONS,
     checkLicenseKey: () => checkLicenseKey,
     clearPro: () => clearPro,
     dbSize: () => dbSize,
@@ -33,6 +36,7 @@ var ALGate = (() => {
     isGatedAction: () => isGatedAction,
     keyHashCount: () => keyHashCount,
     proMessage: () => proMessage,
+    queryRowLimit: () => queryRowLimit,
     rate: () => rate_exports,
     readPro: () => readPro,
     wallMessage: () => wallMessage,
@@ -4695,16 +4699,24 @@ var ALGate = (() => {
     const withinFree = withinFreeLimits(size, limits);
     return { free: withinFree, size, reasons, needsPro: !withinFree && !isPro, isPro };
   }
-  function proMessage(evaluation, price = "$5.99", limits = {}) {
+  var FREE_QUERY_ROWS = 20;
+  var PRO_QUERY_ROWS = 1e3;
+  var queryRowLimit = (isPro) => isPro ? PRO_QUERY_ROWS : FREE_QUERY_ROWS;
+  var QUERY_ACTIONS = ["query", "querycsv"];
+  function proMessage(evaluation, price = "$5.99", limits = {}, action = null) {
     const maxTables = limits.maxTables ?? FREE_MAX_TABLES;
     const maxRows = limits.maxRows ?? FREE_MAX_ROWS;
+    const once = `${price} once, no subscription and no account`;
     if (evaluation.isPro) {
-      return `Pro is active on this browser. Every export and cross-table search is unlocked, at any database size.`;
+      return `Pro is active on this browser: full query results with CSV download, and every export and cross-table search at any database size.`;
+    }
+    if (QUERY_ACTIONS.includes(action)) {
+      return `Free shows the first ${FREE_QUERY_ROWS} rows of a query result. Pro shows every row and downloads the result as CSV \u2014 your saved Access queries included. ${once}.`;
     }
     if (!evaluation.reasons.length) {
-      return `Everything is unlocked for this database \u2014 it is within the free limits (up to ${maxTables} tables and ${maxRows.toLocaleString()} rows). Pro (${price} once) removes those limits for larger databases. If you already bought it, you can enter your key here.`;
+      return `Everything in the Export menu is free for this database \u2014 it is within the free limits (up to ${maxTables} tables and ${maxRows.toLocaleString()} rows). Pro (${once}) adds full SQL query results with CSV download, including your saved Access queries, and lifts those limits for larger databases. If you already bought it, you can enter your key here.`;
     }
-    return `This database has ${evaluation.reasons.join(" and ")}. Exporting it whole, and searching across every table, are Pro features \u2014 ${price} once, no subscription and no account. Exporting one table at a time to CSV stays free and unlimited, so you can always get your data out.`;
+    return `This database has ${evaluation.reasons.join(" and ")}. Exporting it whole, and searching across every table, are Pro features \u2014 ${once}. Pro also shows full SQL query results. Exporting one table at a time to CSV stays free and unlimited, so you can always get your data out.`;
   }
   var wallMessage = proMessage;
   var KEY_NOT_FOUND_REASON = "That key was not recognised. Copy it exactly as it appears in your receipt email \u2014 every character, including the dashes.";

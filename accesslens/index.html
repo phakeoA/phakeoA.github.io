@@ -50,7 +50,7 @@
     {
       "@type": "Question",
       "name": "Is it free?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for almost every file. Opening and browsing a database, searching within a table, the schema view, and exporting any table to CSV are free at any size, with no account and no sign-up. Exporting the whole database at once (Excel, SQLite, SQL script or a ZIP of CSVs) and searching every table at once are free for databases of up to 20 tables and 50,000 rows in total. Above that they need AccessLens Pro, a one-time licence: $5.99 for personal use, $15 for work use." }
+      "acceptedAnswer": { "@type": "Answer", "text": "Yes, for almost every file. Opening and browsing a database, searching within a table, the schema view, and exporting any table to CSV are free at any size, with no account and no sign-up. Exporting the whole database at once (Excel, SQLite, SQL script or a ZIP of CSVs) and searching every table at once are free for databases of up to 20 tables and 50,000 rows in total. Saved queries and the SQL console show the first 20 rows of a result for free. Beyond those limits you need AccessLens Pro, a one-time licence: $5.99 for personal use, $15 for work use." }
     },
     {
       "@type": "Question",
@@ -282,6 +282,10 @@ footer.site p{margin:0 0 6px}
       <img src="assets/screen5_schema.png" alt="The schema view listing each column's type, size and nullability, next to the database's relationships" width="1280" height="800" loading="lazy">
       <figcaption>The schema view: every column's type and size, and every relationship in the database.</figcaption>
     </figure>
+    <figure class="shot">
+      <img src="assets/screen6_sql.png" alt="A saved Access query from a Northwind database, its SQL shown and its result rows listed below" width="1280" height="800" loading="lazy">
+      <figcaption>Saved queries and the SQL console: see a query's SQL and run it on your own machine.</figcaption>
+    </figure>
   </section>
 
   <section>
@@ -316,6 +320,10 @@ footer.site p{margin:0 0 6px}
         <p>Each column's type, size and nullability, and every relationship between the tables.</p>
       </div>
       <div class="card">
+        <h3>Saved queries and a SQL console</h3>
+        <p>The database's saved Access queries are listed with their SQL, and most SELECT and UNION queries run. Or type your own SQL against a copy of the data held in memory.</p>
+      </div>
+      <div class="card">
         <h3>Genuinely offline</h3>
         <p>Not "offline-capable" — it has no way to be online. Works on an air-gapped machine.</p>
       </div>
@@ -332,11 +340,11 @@ footer.site p{margin:0 0 6px}
       </div>
       <div class="card">
         <h3>Free for most databases</h3>
-        <p>Exporting the whole database at once and searching every table, for databases of up to 20 tables and 50,000 rows in total.</p>
+        <p>Exporting the whole database at once and searching every table, for databases of up to 20 tables and 50,000 rows in total. Saved queries and the SQL console show the first 20 rows of any result.</p>
       </div>
       <div class="card">
-        <h3>Pro, for bigger databases</h3>
-        <p>Those two features above the limits. One-time: $5.99 for personal use, $15 for work use (covers the people at one organisation). The key is checked offline, so Pro sends nothing anywhere either. <a href="https://payhip.com/b/U60Cu">Licence terms and purchase</a></p>
+        <h3>Pro</h3>
+        <p>Those two features above the limits, plus every row of a query result and its CSV download. One-time: $5.99 for personal use, $15 for work use (covers the people at one organisation). The key is checked offline, so Pro sends nothing anywhere either. <a href="https://payhip.com/b/U60Cu">Licence terms and purchase</a></p>
       </div>
     </div>
   </section>
@@ -347,7 +355,8 @@ footer.site p{margin:0 0 6px}
     <div class="limits">
       <ul>
         <li><strong>Read-only.</strong> AccessLens views and exports; it never modifies your file.</li>
-        <li><strong>Tables and data only.</strong> Access forms, reports, macros and VBA aren't shown.</li>
+        <li><strong>Tables, data and queries only.</strong> Access forms, reports, macros and VBA aren't shown.</li>
+        <li><strong>Queries run on a SQLite copy</strong> of the data, not in Access itself. Most SELECT and UNION queries run; crosstab queries and queries that refer to a form are shown with their SQL but not run.</li>
         <li><strong>Multi-valued and attachment columns</strong> (an Access 2007+ feature) can't be displayed. They appear as clearly-marked placeholders and are left out of exports.</li>
         <li><strong>Legacy Jet-era passwords</strong> (Access 97–2003) are a formality of that old format. Like Access itself, AccessLens opens those files without needing the password.</li>
       </ul>
@@ -413,7 +422,7 @@ footer.site p{margin:0 0 6px}
 
     <details>
       <summary>Is it free?</summary>
-      <p>Yes, for almost every file. Opening and browsing a database, searching within a table, the schema view, and exporting any table to CSV are free at any size, with no account and no sign-up. Exporting the whole database at once and searching every table at once are free for databases of up to 20 tables and 50,000 rows in total. Above that they need <a href="#pricing">AccessLens Pro</a>, a one-time licence: $5.99 for personal use, $15 for work use.</p>
+      <p>Yes, for almost every file. Opening and browsing a database, searching within a table, the schema view, and exporting any table to CSV are free at any size, with no account and no sign-up. Exporting the whole database at once and searching every table at once are free for databases of up to 20 tables and 50,000 rows in total. Saved queries and the SQL console show the first 20 rows of a result for free. Beyond those limits you need <a href="#pricing">AccessLens Pro</a>, a one-time licence: $5.99 for personal use, $15 for work use.</p>
     </details>
 
     <details>
