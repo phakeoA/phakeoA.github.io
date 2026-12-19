@@ -97,7 +97,7 @@
         <h2 class="section-title">ABOUT</h2>
       </div>
       <p>Based in Warwick, RI. URI Computer Science graduate with a 3.77 GPA.</p>
-      <p>I build systems end to end - a Python diagnostic tool adopted for production use on an industrial factory floor, a self-trained game-playing AI that competes autonomously on a live ranked ladder, and the Raspberry Pi server that runs my home network. Focused on AI/ML, systems programming, and full-stack development.</p>
+      <p>I build systems end to end - a Python diagnostic tool adopted for production use on an industrial factory floor, a self-trained game-playing AI that reached the top 500 of a live ranked ladder, and the Raspberry Pi server that runs my home network. Focused on AI/ML, systems programming, and full-stack development.</p>
       <div class="edu-box">
         <div class="uni">University of Rhode Island</div>
         <div class="details">B.S. Computer Science &nbsp;·&nbsp; December 2024</div>
@@ -191,25 +191,54 @@
       <div class="proj-n">01</div>
       <div class="proj-name">AI Pokémon Showdown Battler</div>
       <a class="proj-link" href="https://github.com/phakeoA/Victory-Dance" target="_blank" rel="noopener">GITHUB ↗</a>
-      <p class="proj-desc">Game-playing AI that learned competitive Pokémon from roughly 86,000 human matches - the full ML pipeline, data collection through evaluation. A custom game-state encoder feeds an attention-based neural network in PyTorch, with a second model that drafts the team pre-match. Sharpened with self-play reinforcement learning (PPO) and probabilistic reasoning over hidden information, then stress-tested against adversarial opponents. Plays live ranked matches on its own via browser automation (Playwright / WebSockets): 51% win rate over ~1,000 games, peaking four wins short of the top 500 in its format. Backed by a 215-file pytest suite running in CI (GitHub Actions).</p>
+      <p class="proj-desc">Game-playing AI that learned competitive Pokémon from roughly 86,000 human matches - the full ML pipeline, data collection through evaluation. A custom game-state encoder feeds an attention-based neural network in PyTorch, with a second model that drafts the team pre-match. Sharpened with self-play reinforcement learning (PPO) and probabilistic reasoning over hidden information, then stress-tested against adversarial opponents. Plays live ranked matches on its own via browser automation (Playwright / WebSockets) and has reached the top 500 of its ladder twice, with #172 as its best rank seen. Self-play lifted its rating from about 1240 to about 1460. Backed by a 245-file pytest suite.</p>
     </div>
     <div class="proj-card reveal">
       <div class="proj-n">02</div>
+      <div class="proj-name">Krillion Bot</div>
+      <p class="proj-desc">Plays the word game Krillion in a live browser and scores higher than 99% of its players in a typical game (median of 18 recorded comparisons). A locally hosted LLM proposes answers and rates how familiar each one is, Python code enforces the spelling rules, and Wikipedia confirms that the answers exist. The bot types the rarest one it trusts, all inside a 25-second round. Its tests play whole rounds in virtual time.</p>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-n">03</div>
+      <div class="proj-name">Platinum Nuzlocke Agent</div>
+      <p class="proj-desc">LLM agent that finished a Hardcore Nuzlocke of Pokémon Platinum on a custom PC build of the game, from a new game to the Champion. A locally hosted model made all 986 battle decisions of the 12-hour winning run. Code works out what every legal option would do, a planner plays the fight out hundreds of times before it gives advice, and a supervisor brings back crashed or stuck processes.</p>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-n">04</div>
+      <div class="proj-name">AccessLens &amp; DBFLens</div>
+      <a class="proj-link" href="accesslens/" target="_blank" rel="noopener">ACCESSLENS ↗</a>
+      <a class="proj-link" href="dbflens/" target="_blank" rel="noopener">DBFLENS ↗</a>
+      <p class="proj-desc">Two Chrome extensions that open old database files without the software they were made with: AccessLens for Microsoft Access (.mdb, .accdb), DBFLens for dBase and FoxPro (.dbf). Browse, search and export to CSV, Excel or SQLite on your own computer, with no permissions and no uploads. AccessLens has more than 230 users on the Chrome Web Store.</p>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-n">05</div>
+      <div class="proj-name">Kaz Siha Booking Site</div>
+      <a class="proj-link" href="https://kazsiha.com" target="_blank" rel="noopener">KAZSIHA.COM ↗</a>
+      <p class="proj-desc">Portfolio and booking site for a freelance videographer, live and kept up to date by its owner. Clients choose a package and sign the agreement on the page; the signed PDF goes to Google Drive, with email and Discord alerts. A click-to-edit editor lets the owner change text, photos and films without code. Plain HTML, CSS and JavaScript with a Python service on a Linux server.</p>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-n">06</div>
+      <div class="proj-name">AutoCaption</div>
+      <a class="proj-link" href="https://github.com/phakeoA/premiere-autocaption-extensions" target="_blank" rel="noopener">GITHUB ↗</a>
+      <p class="proj-desc">Offline captioning panel for Adobe Premiere Pro 2020 and DaVinci Resolve Studio. Transcribes the timeline on the user's own GPU with faster-whisper and places every caption as its own editable title, in a version of Premiere that gives scripts no access to captions. Exports .srt files, and no audio leaves the computer.</p>
+    </div>
+    <div class="proj-card reveal">
+      <div class="proj-n">07</div>
       <div class="proj-name">AI Assistant</div>
       <p class="proj-desc">Conversational AI assistant in Python integrating an open-source LLM with a Discord interface. Speech-to-text (Whisper), long-term memory via a vector database with semantic retrieval, retrieval-augmented generation (RAG), and automated web scraping, with GPU-accelerated inference (CUDA).</p>
     </div>
     <div class="proj-card reveal">
-      <div class="proj-n">03</div>
+      <div class="proj-n">08</div>
       <div class="proj-name">Home Network Server</div>
       <p class="proj-desc">Self-hosted network infrastructure on a headless Linux Raspberry Pi: household DNS and DHCP for every connected device (Pi-hole + Unbound) plus a password-protected SMB shared drive. Reachable from anywhere via WireGuard VPN with self-updating dynamic DNS, and Wake-on-LAN power control of a desktop PC over SSH. Managed through a mobile web control panel (Python / Flask, systemd) with live status, one-tap wake/sleep, and automated backups.</p>
     </div>
     <div class="proj-card reveal">
-      <div class="proj-n">04</div>
+      <div class="proj-n">09</div>
       <div class="proj-name">Rexa Modbus TCP/IP Tool</div>
       <p class="proj-desc">Production-grade communication software for Rexa actuator systems using Modbus protocol. Read/write of register values across integers, floats, epochs, binary, and ASCII. Now used on the factory floor.</p>
     </div>
     <div class="proj-card reveal">
-      <div class="proj-n">05</div>
+      <div class="proj-n">10</div>
       <div class="proj-name">LoRA Fine-Tuning BERT 2.5</div>
       <p class="proj-desc">Parameter-efficient fine-tuning pipeline for a transformer language model using Hugging Face Transformers and LoRA (Low-Rank Adaptation), optimized for limited-GPU environments. Hands-on with transformer internals, PEFT, and inference benchmarking to cut training cost and memory.</p>
     </div>
