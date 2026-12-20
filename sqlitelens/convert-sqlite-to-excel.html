@@ -108,7 +108,7 @@ SELECT * FROM orders;
   <h2>Python</h2>
   <p>With pandas and openpyxl installed: <code>pandas.read_sql("SELECT * FROM orders", sqlite3.connect("file.db")).to_excel("orders.xlsx")</code>. Good for many files or repeated jobs.</p>
   <h2>A Chrome extension</h2>
-  <p>SQLiteLens opens the file inside a browser tab — nothing uploaded — and exports one table to CSV, Excel or JSON, the whole database to one Excel workbook (a sheet per table) or a ZIP of CSV files, or any query result to CSV. Choose <strong>Export</strong> in the top bar. A single table's CSV is free at any size; the other limits are on the <a href="./#pricing">pricing section</a> of the home page.</p>
+  <p>SQLiteLens opens the file inside a browser tab — nothing uploaded — and exports one table to CSV, Excel or JSON, the whole database to one Excel workbook (a sheet per table) or a ZIP of CSV files, or any query result to CSV. Choose <strong>Export</strong> in the top bar. A single table's CSV is free at any size; the other limits are on the <a href="./#pricing">pricing section</a> of the home page. <a href="https://chromewebstore.google.com/detail/lkinebemcmicjmpafahmonjcnlobibog?utm_source=sqlitelens_site&amp;utm_medium=referral&amp;utm_content=guide_excel">Add it from the Chrome Web Store</a>.</p>
   <h2>What to check afterwards</h2>
   <ul>
     <li><strong>Leading zeros and long numbers.</strong> Excel turns <code>00123</code> into 123 and rounds numbers beyond 15 digits when it opens a CSV. SQLiteLens' Excel export writes text as text, and integers Excel cannot hold exactly as text.</li>
@@ -120,7 +120,7 @@ SELECT * FROM orders;
   <nav class="related"><h2>More SQLite guides</h2><ul>
     <li><a href="how-to-open-sqlite-file.html">How to open a SQLite (.db, .sqlite) file</a></li>
   </ul></nav>
-  <div class="endcta"><span class="cta soon">Coming soon to the Chrome Web Store</span><span class="cta-sub">Free to use. Read-only.</span></div>
+  <div class="endcta"><a class="cta" href="https://chromewebstore.google.com/detail/lkinebemcmicjmpafahmonjcnlobibog?utm_source=sqlitelens_site&amp;utm_medium=referral&amp;utm_content=guide_excel_end">Add to Chrome — free</a><span class="cta-sub">Free to use. Read-only.</span></div>
 </article></div></main>
 <footer class="site"><div class="wrap">
   <p><a href="./">SQLiteLens home</a> &nbsp;·&nbsp; <a href="how-to-open-sqlite-file.html">How to open a SQLite file</a> &nbsp;·&nbsp; <a href="convert-sqlite-to-excel.html">Convert SQLite to Excel</a> &nbsp;·&nbsp; <a href="./#guides">All guides</a> &nbsp;·&nbsp; <a href="privacy.html">Privacy</a></p>
